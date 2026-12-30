@@ -1,7 +1,7 @@
 """Pydantic v2 schemas for GitHub issues, comments, and ingestion runs."""
 
 from datetime import datetime
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, computed_field
 
@@ -103,3 +103,97 @@ class IngestSummary(BaseModel):
     def duration_seconds(self) -> float:
         """Wall-clock duration of the ingestion run in seconds."""
         return max(0.0, (self.finished_at - self.started_at).total_seconds())
+
+
+RetrievalMode = Literal["keyword", "dense", "hybrid"]
+
+
+class Chunk(BaseModel):
+    """A bounded text chunk derived from a GitHub issue or comment."""
+
+    chunk_id: str
+    issue_id: int
+    issue_number: int
+    source_type: Literal["issue", "comment"]
+    comment_id: int | None = None
+    url: str
+    title: str
+    text: str
+
+
+class IndexSummary(BaseModel):
+    """Summary metrics produced by rebuilding the local ChromaDB and BM25 indexes."""
+
+    issues_read: int = Field(ge=0)
+    chunks_created: int = Field(ge=0)
+    chroma_path: str
+    bm25_index_path: str
+    duration_seconds: float = Field(ge=0)
+
+
+class RetrievedChunk(BaseModel):
+    """A chunk returned by keyword, dense, or hybrid retrieval with score metadata."""
+
+    chunk: Chunk
+    score: float
+    mode: RetrievalMode
+    keyword_rank: int | None = Field(default=None, ge=1)
+    dense_rank: int | None = Field(default=None, ge=1)
+
+
+class Citation(BaseModel):
+    """A validated citation linking a claim back to a retrieved GitHub issue."""
+
+    issue_id: int
+    url: str
+    chunk_id: str | None = None
+
+
+class BugReportDraft(BaseModel):
+    """Structured JSON output schema enforced for Gemini generation."""
+
+    summary: str
+    likely_root_cause: str
+    suggested_fix: str
+    cited_issue_ids: list[int] = Field(default_factory=list)
+    insufficient_evidence: bool = False
+
+
+class AnalyzeRequest(BaseModel):
+    """Request payload for `POST /analyze`."""
+
+    query: str = Field(min_length=1, description="Bug report or question to investigate")
+    mode: RetrievalMode = Field(
+        default="hybrid",
+        description="Retrieval mode: keyword, dense, or hybrid",
+    )
+    top_k: int = Field(
+        default=5,
+        ge=1,
+        le=20,
+        description="Number of evidence chunks to retrieve",
+    )
+
+
+class AnalysisResponse(BaseModel):
+    """Response payload returned by `POST /analyze`."""
+
+    status: Literal["ok", "abstained"]
+    mode: RetrievalMode
+    query: str
+    summary: str | None = None
+    likely_root_cause: str | None = None
+    suggested_fix: str | None = None
+    cited_issue_ids: list[int] = Field(default_factory=list)
+    citations: list[Citation] = Field(default_factory=list)
+    abstention_reason: str | None = None
+    evidence: list[RetrievedChunk] = Field(default_factory=list)
+
+
+class HealthResponse(BaseModel):
+    """Response payload for `GET /health`."""
+
+    status: str
+    db_issues: int = Field(ge=0)
+    chroma_ready: bool
+    bm25_ready: bool

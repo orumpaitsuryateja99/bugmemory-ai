@@ -206,3 +206,61 @@ def get_issue(conn: sqlite3.Connection, issue_id: int) -> Issue | None:
         comments_count=row["comments_count"],
         comments=comments,
     )
+
+
+def list_issues(conn: sqlite3.Connection, repo: str | None = None) -> list[Issue]:
+    """Load all stored issues with their ordered comments from SQLite."""
+    if repo is None:
+        issue_rows = conn.execute(
+            "SELECT * FROM issues ORDER BY id ASC"
+        ).fetchall()
+    else:
+        issue_rows = conn.execute(
+            "SELECT * FROM issues WHERE repo = ? ORDER BY id ASC",
+            (repo,),
+        ).fetchall()
+
+    if not issue_rows:
+        return []
+
+    issue_ids = [int(row["id"]) for row in issue_rows]
+    comments_by_issue: dict[int, list[Comment]] = {issue_id: [] for issue_id in issue_ids}
+
+    comment_rows = conn.execute(
+        "SELECT * FROM comments ORDER BY issue_id ASC, created_at ASC, id ASC"
+    ).fetchall()
+    for c in comment_rows:
+        issue_id = int(c["issue_id"])
+        if issue_id not in comments_by_issue:
+            continue
+        comments_by_issue[issue_id].append(
+            Comment(
+                id=c["id"],
+                issue_id=issue_id,
+                author=c["author"],
+                body=c["body"],
+                created_at=c["created_at"],
+                updated_at=c["updated_at"],
+                url=c["url"],
+            )
+        )
+
+    return [
+        Issue(
+            id=row["id"],
+            repo=row["repo"],
+            number=row["number"],
+            title=row["title"],
+            body=row["body"],
+            state=row["state"],
+            labels=json.loads(row["labels"]),
+            author=row["author"],
+            created_at=row["created_at"],
+            updated_at=row["updated_at"],
+            closed_at=row["closed_at"],
+            url=row["url"],
+            comments_count=row["comments_count"],
+            comments=comments_by_issue.get(int(row["id"]), []),
+        )
+        for row in issue_rows
+    ]
