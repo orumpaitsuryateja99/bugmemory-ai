@@ -3,10 +3,15 @@
 from collections.abc import Sequence
 
 from bugmemory.generator import BugReportGenerator, validate_citations
-from bugmemory.schemas import BugReportDraft, Chunk, RetrievedChunk
+from bugmemory.schemas import BugReportDraft, Chunk, LLMCallResult, RetrievedChunk, TokenUsage
 
 
-def _evidence(issue_id: int, score: float, mode: str = "hybrid") -> RetrievedChunk:
+def _evidence(
+    issue_id: int,
+    score: float,
+    mode: str = "hybrid",
+    dense_similarity: float | None = 0.75,
+) -> RetrievedChunk:
     return RetrievedChunk(
         chunk=Chunk(
             chunk_id=f"issue-{issue_id}-0",
@@ -20,6 +25,7 @@ def _evidence(issue_id: int, score: float, mode: str = "hybrid") -> RetrievedChu
         ),
         score=score,
         mode=mode,  # type: ignore[arg-type]
+        dense_similarity=dense_similarity,
     )
 
 
@@ -89,7 +95,7 @@ def test_generator_abstains_without_calling_llm_when_evidence_empty_or_weak() ->
     gen = BugReportGenerator(
         llm_fn=spy_llm,
         min_keyword_score=1.0,
-        min_dense_score=0.4,
+        min_dense_similarity=0.4,
         min_hybrid_score=0.02,
     )
 
@@ -100,11 +106,61 @@ def test_generator_abstains_without_calling_llm_when_evidence_empty_or_weak() ->
     weak_resp = gen.generate(
         query="weak match",
         mode="hybrid",
-        evidence=[_evidence(10, 0.005)],
+        evidence=[_evidence(10, 0.005, dense_similarity=0.8)],
     )
     assert weak_resp.status == "abstained"
     assert "below" in (weak_resp.abstention_reason or "")
     assert called is False
+
+    # High RRF score must still abstain when raw dense similarity is too low.
+    low_sim_resp = gen.generate(
+        query="unrelated query",
+        mode="hybrid",
+        evidence=[_evidence(10, 0.032, dense_similarity=0.12)],
+    )
+    assert low_sim_resp.status == "abstained"
+    assert "dense similarity" in (low_sim_resp.abstention_reason or "").lower()
+    assert called is False
+
+    # Keyword-only chunks (no dense similarity) in hybrid mode also abstain.
+    no_sim_resp = gen.generate(
+        query="keyword only",
+        mode="hybrid",
+        evidence=[_evidence(10, 0.032, dense_similarity=None)],
+    )
+    assert no_sim_resp.status == "abstained"
+    assert called is False
+
+
+def test_generator_propagates_router_metadata() -> None:
+    def routed_llm(_query: str, _ev: Sequence[RetrievedChunk]) -> LLMCallResult:
+        return LLMCallResult(
+            draft=BugReportDraft(
+                summary="Fixed via fallback.",
+                likely_root_cause="Stale object.",
+                suggested_fix="Call session.refresh().",
+                cited_issue_ids=[10],
+            ),
+            model_used="gemini/gemini-2.5-flash",
+            fallback_triggered=True,
+            latency_ms=123.4,
+            token_usage=TokenUsage(prompt_tokens=100, completion_tokens=40, total_tokens=140),
+            estimated_cost_usd=0.0002,
+        )
+
+    gen = BugReportGenerator(llm_fn=routed_llm, min_dense_similarity=0.25)
+    resp = gen.generate(
+        query="refresh issue",
+        mode="hybrid",
+        evidence=[_evidence(10, 0.032, dense_similarity=0.7)],
+    )
+    assert resp.status == "ok"
+    assert resp.model_used == "gemini/gemini-2.5-flash"
+    assert resp.fallback_triggered is True
+    assert resp.latency_ms == 123.4
+    assert resp.token_usage is not None
+    assert resp.token_usage.total_tokens == 140
+    assert resp.estimated_cost_usd == 0.0002
 
 
 def test_generator_rejects_invented_issue_id() -> None:

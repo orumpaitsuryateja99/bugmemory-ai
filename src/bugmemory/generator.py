@@ -1,27 +1,95 @@
-"""Structured Gemini bug report generation with strict citation validation."""
+"""Structured bug report generation with LiteLLM routing and strict citation validation."""
 
 from collections.abc import Callable, Sequence
-from typing import Any
+import time
 
 from bugmemory.config import Settings
+from bugmemory.observability import ObservabilityClient
+from bugmemory.router import LLMRouter, SYSTEM_INSTRUCTION, format_evidence_prompt
 from bugmemory.schemas import (
     AnalysisResponse,
     BugReportDraft,
     Citation,
+    LLMCallResult,
     RetrievalMode,
     RetrievedChunk,
 )
 
-DraftGeneratorFn = Callable[[str, Sequence[RetrievedChunk]], BugReportDraft]
+DraftGeneratorFn = Callable[[str, Sequence[RetrievedChunk]], BugReportDraft | LLMCallResult]
 
-SYSTEM_INSTRUCTION = (
-    "You are BugMemory AI, a strict evidence-grounded bug investigation assistant. "
-    "Use ONLY the provided GitHub issue and comment evidence to answer the query. "
-    "Every claim must be supported by one or more cited_issue_ids drawn strictly from "
-    "the supplied evidence blocks. Never invent issue IDs. If the evidence is weak, "
-    "unrelated, or insufficient to answer the query, set insufficient_evidence=true "
-    "and leave cited_issue_ids empty."
-)
+__all__ = [
+    "BugReportGenerator",
+    "DraftGeneratorFn",
+    "SYSTEM_INSTRUCTION",
+    "build_citations",
+    "check_abstention_gate",
+    "format_evidence_prompt",
+    "max_dense_similarity",
+    "validate_citations",
+]
+
+
+def max_dense_similarity(evidence: Sequence[RetrievedChunk]) -> float | None:
+    """Return the highest raw cosine similarity present in retrieved chunks."""
+    sims: list[float] = []
+    for item in evidence:
+        if item.dense_similarity is not None:
+            sims.append(item.dense_similarity)
+        elif item.mode == "dense":
+            sims.append(item.score)
+    return max(sims) if sims else None
+
+
+def check_abstention_gate(
+    mode: RetrievalMode,
+    evidence: Sequence[RetrievedChunk],
+    *,
+    min_keyword_score: float = 0.5,
+    min_dense_similarity: float = 0.25,
+    min_hybrid_score: float = 0.015,
+) -> str | None:
+    """Return an abstention reason when evidence fails offline thresholds, else None."""
+    if not evidence:
+        return "No relevant evidence chunks were retrieved."
+
+    if mode == "keyword":
+        top_score = evidence[0].score
+        if top_score < min_keyword_score:
+            return (
+                f"Top keyword retrieval score ({top_score:.4f}) is below "
+                f"the abstention threshold ({min_keyword_score:.4f})."
+            )
+        return None
+
+    top_sim = max_dense_similarity(evidence)
+    if mode == "dense":
+        if top_sim is None or top_sim < min_dense_similarity:
+            sim_display = "None" if top_sim is None else f"{top_sim:.4f}"
+            return (
+                f"Top dense similarity ({sim_display}) is below "
+                f"the abstention threshold ({min_dense_similarity:.4f})."
+            )
+        return None
+
+    # Hybrid mode gates strictly on raw dense cosine similarity so RRF rank scores
+    # alone cannot send out-of-scope queries to an LLM.
+    if top_sim is None:
+        return (
+            "Hybrid retrieval returned no dense similarity matches to meet "
+            f"the abstention threshold ({min_dense_similarity:.4f})."
+        )
+    if top_sim < min_dense_similarity:
+        return (
+            f"Top dense similarity ({top_sim:.4f}) in hybrid results is below "
+            f"the abstention threshold ({min_dense_similarity:.4f})."
+        )
+    top_score = evidence[0].score
+    if top_score < min_hybrid_score:
+        return (
+            f"Top hybrid retrieval score ({top_score:.4f}) is below "
+            f"the abstention threshold ({min_hybrid_score:.4f})."
+        )
+    return None
 
 
 def validate_citations(
@@ -73,79 +141,28 @@ def build_citations(
     ]
 
 
-def format_evidence_prompt(query: str, evidence: Sequence[RetrievedChunk]) -> str:
-    """Render the query and retrieved chunks into a grounded prompt."""
-    blocks = []
-    for idx, item in enumerate(evidence, start=1):
-        c = item.chunk
-        blocks.append(
-            f"[Evidence {idx}] issue_id={c.issue_id} | issue_number={c.issue_number} "
-            f"| chunk_id={c.chunk_id} | url={c.url} | score={item.score:.4f}\n"
-            f"{c.text}"
-        )
-    evidence_text = "\n\n---\n\n".join(blocks)
-    return (
-        f"User Query:\n{query}\n\n"
-        f"Retrieved Evidence:\n{evidence_text}\n\n"
-        "Respond strictly matching the JSON schema."
-    )
-
-
-class GeminiStructuredCaller:
-    """Calls `google-genai` with Pydantic structured JSON output."""
-
-    def __init__(self, *, api_key: str | None, model: str = "gemini-3.5-flash-lite") -> None:
-        self.api_key = api_key
-        self.model = model
-        self._client: Any = None
-
-    def _get_client(self) -> Any:
-        if not self.api_key:
-            raise RuntimeError("GEMINI_API_KEY is not configured in the environment or .env")
-        if self._client is None:
-            from google import genai
-
-            self._client = genai.Client(api_key=self.api_key)
-        return self._client
-
-    def __call__(self, query: str, evidence: Sequence[RetrievedChunk]) -> BugReportDraft:
-        from google.genai import types
-
-        client = self._get_client()
-        response = client.models.generate_content(
-            model=self.model,
-            contents=format_evidence_prompt(query, evidence),
-            config=types.GenerateContentConfig(
-                system_instruction=SYSTEM_INSTRUCTION,
-                response_mime_type="application/json",
-                response_schema=BugReportDraft,
-                temperature=0.0,
-            ),
-        )
-        if getattr(response, "parsed", None) is not None and isinstance(
-            response.parsed, BugReportDraft
-        ):
-            return response.parsed
-        return BugReportDraft.model_validate_json(response.text)
-
-
 class BugReportGenerator:
-    """Applies abstention gating, structured generation, and strict citation validation."""
+    """Applies abstention gating, routed LLM generation, and strict citation validation."""
 
     def __init__(
         self,
         *,
         llm_fn: DraftGeneratorFn,
         min_keyword_score: float = 0.5,
-        min_dense_score: float = 0.25,
+        min_dense_similarity: float = 0.25,
         min_hybrid_score: float = 0.015,
+        observability: ObservabilityClient | None = None,
     ) -> None:
         self.llm_fn = llm_fn
+        self.min_keyword_score = min_keyword_score
+        self.min_dense_similarity = min_dense_similarity
+        self.min_hybrid_score = min_hybrid_score
         self.thresholds: dict[RetrievalMode, float] = {
             "keyword": min_keyword_score,
-            "dense": min_dense_score,
+            "dense": min_dense_similarity,
             "hybrid": min_hybrid_score,
         }
+        self.observability = observability or ObservabilityClient(enabled=False)
 
     @classmethod
     def from_settings(
@@ -153,34 +170,30 @@ class BugReportGenerator:
         settings: Settings,
         *,
         llm_fn: DraftGeneratorFn | None = None,
+        observability: ObservabilityClient | None = None,
     ) -> "BugReportGenerator":
         """Create a generator configured from runtime `Settings`."""
-        caller = llm_fn or GeminiStructuredCaller(
-            api_key=settings.gemini_api_key,
-            model=settings.gemini_model,
-        )
+        caller = llm_fn or LLMRouter.from_settings(settings)
         return cls(
             llm_fn=caller,
             min_keyword_score=settings.min_keyword_score,
-            min_dense_score=settings.min_dense_score,
+            min_dense_similarity=settings.min_dense_similarity,
             min_hybrid_score=settings.min_hybrid_score,
+            observability=observability,
         )
 
-    def _check_evidence_strength(
-        self,
-        mode: RetrievalMode,
-        evidence: Sequence[RetrievedChunk],
-    ) -> str | None:
-        if not evidence:
-            return "No relevant evidence chunks were retrieved."
-        top_score = evidence[0].score
-        threshold = self.thresholds[mode]
-        if top_score < threshold:
-            return (
-                f"Top {mode} retrieval score ({top_score:.4f}) is below "
-                f"the abstention threshold ({threshold:.4f})."
-            )
-        return None
+    def _call_llm(self, query: str, evidence: Sequence[RetrievedChunk]) -> LLMCallResult:
+        start = time.perf_counter()
+        raw = self.llm_fn(query, evidence)
+        if isinstance(raw, LLMCallResult):
+            return raw
+        elapsed_ms = max(0.0, (time.perf_counter() - start) * 1000.0)
+        return LLMCallResult(
+            draft=raw,
+            model_used="custom-injected",
+            fallback_triggered=False,
+            latency_ms=elapsed_ms,
+        )
 
     def generate(
         self,
@@ -191,7 +204,13 @@ class BugReportGenerator:
     ) -> AnalysisResponse:
         """Generate a validated bug report or return an explicit abstention."""
         evidence_list = list(evidence)
-        weak_reason = self._check_evidence_strength(mode, evidence_list)
+        weak_reason = check_abstention_gate(
+            mode,
+            evidence_list,
+            min_keyword_score=self.min_keyword_score,
+            min_dense_similarity=self.min_dense_similarity,
+            min_hybrid_score=self.min_hybrid_score,
+        )
         if weak_reason is not None:
             return AnalysisResponse(
                 status="abstained",
@@ -201,7 +220,40 @@ class BugReportGenerator:
                 evidence=evidence_list,
             )
 
-        draft = self.llm_fn(query, evidence_list)
+        with self.observability.observe(
+            name="bugmemory.generate",
+            as_type="generation",
+            input_data={"query": query, "mode": mode, "evidence_count": len(evidence_list)},
+        ) as gen_obs:
+            call_result = self._call_llm(query, evidence_list)
+            self.observability.safe_update(
+                gen_obs,
+                model=call_result.model_used,
+                output=call_result.draft.model_dump(),
+                metadata={
+                    "fallback_triggered": call_result.fallback_triggered,
+                    "latency_ms": call_result.latency_ms,
+                },
+                usage_details={
+                    "input": call_result.token_usage.prompt_tokens,
+                    "output": call_result.token_usage.completion_tokens,
+                    "total": call_result.token_usage.total_tokens,
+                },
+                cost_details=(
+                    {"total": call_result.estimated_cost_usd}
+                    if call_result.estimated_cost_usd is not None
+                    else None
+                ),
+            )
+
+        draft = call_result.draft
+        meta = {
+            "model_used": call_result.model_used,
+            "fallback_triggered": call_result.fallback_triggered,
+            "latency_ms": call_result.latency_ms,
+            "token_usage": call_result.token_usage,
+            "estimated_cost_usd": call_result.estimated_cost_usd,
+        }
 
         if draft.insufficient_evidence:
             return AnalysisResponse(
@@ -210,6 +262,7 @@ class BugReportGenerator:
                 query=query,
                 abstention_reason="Model determined the retrieved evidence is insufficient.",
                 evidence=evidence_list,
+                **meta,
             )
 
         is_valid, valid_ids, invalid_ids = validate_citations(draft, evidence_list)
@@ -223,6 +276,7 @@ class BugReportGenerator:
                     "were not present in retrieved evidence."
                 ),
                 evidence=evidence_list,
+                **meta,
             )
         if not is_valid:
             return AnalysisResponse(
@@ -231,6 +285,7 @@ class BugReportGenerator:
                 query=query,
                 abstention_reason="Citation validation failed: no retrieved issue_id was cited.",
                 evidence=evidence_list,
+                **meta,
             )
 
         return AnalysisResponse(
@@ -243,4 +298,5 @@ class BugReportGenerator:
             cited_issue_ids=valid_ids,
             citations=build_citations(valid_ids, evidence_list),
             evidence=evidence_list,
+            **meta,
         )

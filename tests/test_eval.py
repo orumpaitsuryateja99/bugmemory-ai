@@ -19,7 +19,13 @@ from bugmemory.eval import (
 from bugmemory.schemas import Chunk, RetrievalMode, RetrievedChunk
 
 
-def _make_chunk(chunk_id: str, issue_id: int, score: float, mode: RetrievalMode = "hybrid") -> RetrievedChunk:
+def _make_chunk(
+    chunk_id: str,
+    issue_id: int,
+    score: float,
+    mode: RetrievalMode = "hybrid",
+    dense_similarity: float | None = 0.75,
+) -> RetrievedChunk:
     return RetrievedChunk(
         chunk=Chunk(
             chunk_id=chunk_id,
@@ -32,6 +38,7 @@ def _make_chunk(chunk_id: str, issue_id: int, score: float, mode: RetrievalMode 
         ),
         score=score,
         mode=mode,
+        dense_similarity=dense_similarity,
     )
 
 
@@ -86,8 +93,10 @@ def test_is_offline_abstained_thresholds() -> None:
     assert is_offline_abstained([], "keyword", thresholds) is True
     assert is_offline_abstained([_make_chunk("c1", 1, 0.49, "keyword")], "keyword", thresholds) is True
     assert is_offline_abstained([_make_chunk("c1", 1, 0.50, "keyword")], "keyword", thresholds) is False
-    assert is_offline_abstained([_make_chunk("c1", 1, 0.20, "dense")], "dense", thresholds) is True
-    assert is_offline_abstained([_make_chunk("c1", 1, 0.02, "hybrid")], "hybrid", thresholds) is False
+    assert is_offline_abstained([_make_chunk("c1", 1, 0.20, "dense", dense_similarity=0.20)], "dense", thresholds) is True
+    assert is_offline_abstained([_make_chunk("c1", 1, 0.02, "hybrid", dense_similarity=0.80)], "hybrid", thresholds) is False
+    assert is_offline_abstained([_make_chunk("c1", 1, 0.03, "hybrid", dense_similarity=0.10)], "hybrid", thresholds) is True
+    assert is_offline_abstained([_make_chunk("c1", 1, 0.03, "hybrid", dense_similarity=None)], "hybrid", thresholds) is True
 
 
 class _FakeRetriever:

@@ -64,11 +64,14 @@ def test_reciprocal_rank_fusion_exact_scores_and_ranks() -> None:
     assert fused[0].score == pytest.approx(expected_c2)
     assert fused[0].keyword_rank == 2
     assert fused[0].dense_rank == 1
+    assert fused[0].dense_similarity == pytest.approx(0.9)
     assert fused[1].score == pytest.approx(expected_c1)
     assert fused[1].keyword_rank == 1
     assert fused[1].dense_rank is None
+    assert fused[1].dense_similarity is None
     assert fused[2].score == pytest.approx(expected_c3)
     assert fused[2].dense_rank == 2
+    assert fused[2].dense_similarity == pytest.approx(0.7)
 
 
 def test_hybrid_retriever_supports_all_three_modes(tmp_path: Path) -> None:
@@ -106,6 +109,7 @@ def test_hybrid_retriever_supports_all_three_modes(tmp_path: Path) -> None:
     assert dense_hits
     assert dense_hits[0].chunk.chunk_id == "issue-2-0"
     assert dense_hits[0].mode == "dense"
+    assert dense_hits[0].dense_similarity == pytest.approx(dense_hits[0].score)
 
     hybrid_hits = retriever.retrieve("session timeout", mode="hybrid", top_k=3)
     assert hybrid_hits
@@ -113,6 +117,8 @@ def test_hybrid_retriever_supports_all_three_modes(tmp_path: Path) -> None:
     assert hybrid_hits[0].mode == "hybrid"
     assert hybrid_hits[0].keyword_rank == 1
     assert hybrid_hits[0].dense_rank == 1
+    assert hybrid_hits[0].dense_similarity is not None
+    assert hybrid_hits[0].dense_similarity == pytest.approx(1.0)
 
     # Unrelated query yields no keyword matches.
     assert retriever.retrieve("quantum banana xylophone", mode="keyword", top_k=3) == []

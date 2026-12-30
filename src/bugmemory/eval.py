@@ -19,7 +19,11 @@ from typing import Protocol
 from pydantic import BaseModel, Field
 
 from bugmemory.config import Settings
-from bugmemory.generator import BugReportGenerator
+from bugmemory.generator import (
+    BugReportGenerator,
+    check_abstention_gate,
+    max_dense_similarity,
+)
 from bugmemory.retriever import HybridRetriever
 from bugmemory.schemas import RetrievalMode, RetrievedChunk
 
@@ -57,6 +61,7 @@ class QueryEvalResult(BaseModel):
     expected_issue_ids: list[int]
     retrieved_issue_ids: list[int]
     top_score: float | None = None
+    top_dense_similarity: float | None = None
     recall_at_5: float | None = None
     reciprocal_rank: float | None = None
     latency_ms: float = Field(ge=0)
@@ -157,11 +162,23 @@ def is_offline_abstained(
     evidence: Sequence[RetrievedChunk],
     mode: RetrievalMode,
     thresholds: dict[RetrievalMode, float],
+    *,
+    min_dense_similarity: float | None = None,
 ) -> bool:
     """Check whether retrieval abstains offline using `Settings` score thresholds."""
-    if not evidence:
-        return True
-    return evidence[0].score < thresholds[mode]
+    dense_threshold = (
+        min_dense_similarity
+        if min_dense_similarity is not None
+        else thresholds.get("dense", 0.25)
+    )
+    reason = check_abstention_gate(
+        mode,
+        evidence,
+        min_keyword_score=thresholds.get("keyword", 0.5),
+        min_dense_similarity=dense_threshold,
+        min_hybrid_score=thresholds.get("hybrid", 0.015),
+    )
+    return reason is not None
 
 
 def load_dataset(path: Path) -> list[EvalQuery]:
@@ -201,6 +218,7 @@ def evaluate_mode(
 
         retrieved_ids = dedupe_issue_ids(evidence)
         top_score = evidence[0].score if evidence else None
+        top_sim = max_dense_similarity(evidence)
 
         if generator is not None and item.expected_abstain:
             response = generator.generate(
@@ -234,6 +252,7 @@ def evaluate_mode(
                 expected_issue_ids=item.expected_issue_ids,
                 retrieved_issue_ids=retrieved_ids,
                 top_score=top_score,
+                top_dense_similarity=top_sim,
                 recall_at_5=recall_val,
                 reciprocal_rank=rr_val,
                 latency_ms=elapsed_ms,
@@ -273,7 +292,7 @@ def run_evaluation(
     queries = load_dataset(dataset_path)
     thresholds: dict[RetrievalMode, float] = {
         "keyword": settings.min_keyword_score,
-        "dense": settings.min_dense_score,
+        "dense": settings.min_dense_similarity,
         "hybrid": settings.min_hybrid_score,
     }
 

@@ -31,6 +31,7 @@ def reciprocal_rank_fusion(
     chunks_by_id: dict[str, Chunk] = {}
     keyword_ranks: dict[str, int] = {}
     dense_ranks: dict[str, int] = {}
+    dense_similarities: dict[str, float] = {}
 
     for results in ranked_lists:
         for rank, item in enumerate(results, start=1):
@@ -42,11 +43,15 @@ def reciprocal_rank_fusion(
                 keyword_ranks.setdefault(cid, rank)
             elif item.mode == "dense":
                 dense_ranks.setdefault(cid, rank)
+                sim = item.dense_similarity if item.dense_similarity is not None else item.score
+                dense_similarities.setdefault(cid, sim)
             else:
                 if item.keyword_rank is not None:
                     keyword_ranks.setdefault(cid, item.keyword_rank)
                 if item.dense_rank is not None:
                     dense_ranks.setdefault(cid, item.dense_rank)
+                if item.dense_similarity is not None:
+                    dense_similarities.setdefault(cid, item.dense_similarity)
 
     fused = [
         RetrievedChunk(
@@ -55,6 +60,7 @@ def reciprocal_rank_fusion(
             mode="hybrid",
             keyword_rank=keyword_ranks.get(cid),
             dense_rank=dense_ranks.get(cid),
+            dense_similarity=dense_similarities.get(cid),
         )
         for cid, score in scores.items()
     ]
@@ -187,6 +193,7 @@ class HybridRetriever:
                     score=similarity,
                     mode="dense",
                     dense_rank=rank,
+                    dense_similarity=similarity,
                 )
             )
         return results

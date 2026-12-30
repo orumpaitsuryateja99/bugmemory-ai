@@ -139,6 +139,15 @@ class RetrievedChunk(BaseModel):
     mode: RetrievalMode
     keyword_rank: int | None = Field(default=None, ge=1)
     dense_rank: int | None = Field(default=None, ge=1)
+    dense_similarity: float | None = Field(default=None)
+
+
+class TokenUsage(BaseModel):
+    """Token consumption reported by an LLM call."""
+
+    prompt_tokens: int = Field(default=0, ge=0)
+    completion_tokens: int = Field(default=0, ge=0)
+    total_tokens: int = Field(default=0, ge=0)
 
 
 class Citation(BaseModel):
@@ -150,13 +159,24 @@ class Citation(BaseModel):
 
 
 class BugReportDraft(BaseModel):
-    """Structured JSON output schema enforced for Gemini generation."""
+    """Structured JSON output schema enforced for LLM generation."""
 
     summary: str
     likely_root_cause: str
     suggested_fix: str
     cited_issue_ids: list[int] = Field(default_factory=list)
     insufficient_evidence: bool = False
+
+
+class LLMCallResult(BaseModel):
+    """Structured LLM draft paired with routing, latency, token, and cost metadata."""
+
+    draft: BugReportDraft
+    model_used: str
+    fallback_triggered: bool = False
+    latency_ms: float = Field(ge=0.0)
+    token_usage: TokenUsage = Field(default_factory=TokenUsage)
+    estimated_cost_usd: float | None = Field(default=None, ge=0.0)
 
 
 class AnalyzeRequest(BaseModel):
@@ -188,6 +208,11 @@ class AnalysisResponse(BaseModel):
     citations: list[Citation] = Field(default_factory=list)
     abstention_reason: str | None = None
     evidence: list[RetrievedChunk] = Field(default_factory=list)
+    model_used: str | None = None
+    fallback_triggered: bool = False
+    latency_ms: float | None = Field(default=None, ge=0.0)
+    token_usage: TokenUsage | None = None
+    estimated_cost_usd: float | None = Field(default=None, ge=0.0)
 
 
 class HealthResponse(BaseModel):

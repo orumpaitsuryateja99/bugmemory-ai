@@ -5,7 +5,6 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from fastapi.testclient import TestClient
-from google.genai.errors import ClientError
 
 from bugmemory.api import create_app
 from bugmemory.config import Settings
@@ -13,7 +12,15 @@ from bugmemory.db import connect, init_db, upsert_issues
 from bugmemory.generator import BugReportGenerator
 from bugmemory.indexer import BM25Index
 from bugmemory.retriever import HybridRetriever
-from bugmemory.schemas import BugReportDraft, Chunk, Issue, RetrievedChunk
+from bugmemory.router import LLMRouterError
+from bugmemory.schemas import (
+    BugReportDraft,
+    Chunk,
+    Issue,
+    LLMCallResult,
+    RetrievedChunk,
+    TokenUsage,
+)
 
 
 def _seed_db(db_path: Path) -> None:
@@ -67,6 +74,7 @@ class FakeRetriever(HybridRetriever):
                 ),
                 score=score,
                 mode=mode,  # type: ignore[arg-type]
+                dense_similarity=0.85 if mode in ("dense", "hybrid") else None,
             )
         ]
 
@@ -89,12 +97,19 @@ def _make_client(tmp_path: Path) -> TestClient:
         ]
     )
 
-    def fake_llm(_query: str, _ev: Sequence[RetrievedChunk]) -> BugReportDraft:
-        return BugReportDraft(
-            summary="Rollback expires session objects.",
-            likely_root_cause="InvalidRequestError on refresh after rollback.",
-            suggested_fix="Re-query or commit cleanly.",
-            cited_issue_ids=[77],
+    def fake_llm(_query: str, _ev: Sequence[RetrievedChunk]) -> LLMCallResult:
+        return LLMCallResult(
+            draft=BugReportDraft(
+                summary="Rollback expires session objects.",
+                likely_root_cause="InvalidRequestError on refresh after rollback.",
+                suggested_fix="Re-query or commit cleanly.",
+                cited_issue_ids=[77],
+            ),
+            model_used="gemini/gemini-3.5-flash-lite",
+            fallback_triggered=False,
+            latency_ms=42.5,
+            token_usage=TokenUsage(prompt_tokens=80, completion_tokens=20, total_tokens=100),
+            estimated_cost_usd=0.0001,
         )
 
     app = create_app(
@@ -137,6 +152,11 @@ def test_analyze_endpoint_modes_and_abstention(tmp_path: Path) -> None:
         assert data["mode"] == mode
         assert data["cited_issue_ids"] == [77]
         assert data["citations"][0]["url"] == "https://github.com/fastapi/sqlmodel/issues/7"
+        assert data["model_used"] == "gemini/gemini-3.5-flash-lite"
+        assert data["fallback_triggered"] is False
+        assert data["latency_ms"] == 42.5
+        assert data["token_usage"]["total_tokens"] == 100
+        assert data["estimated_cost_usd"] == 0.0001
 
     abstained = client.post("/analyze", json={"query": "nothing matches", "mode": "hybrid"})
     assert abstained.status_code == 200
@@ -165,7 +185,7 @@ def test_analyze_returns_502_on_upstream_llm_error(tmp_path: Path) -> None:
     )
 
     def failing_llm(_query: str, _ev: Sequence[RetrievedChunk]) -> BugReportDraft:
-        raise ClientError(404, {"error": {"message": "Model not found"}})
+        raise LLMRouterError("All deployments returned 503 Service Unavailable")
 
     app = create_app(
         settings=settings,

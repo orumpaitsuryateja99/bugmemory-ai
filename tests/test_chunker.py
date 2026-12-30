@@ -8,6 +8,7 @@ import pytest
 from bugmemory.chunker import (
     build_chunks_from_db,
     chunk_issue,
+    is_low_signal_comment,
     normalize_text,
     split_text,
 )
@@ -110,3 +111,41 @@ def test_build_chunks_from_db_splits_long_issue_body(tmp_path: Path) -> None:
     assert len(chunks) >= 3
     assert all(len(c.text) <= 300 for c in chunks)
     assert all(c.issue_id == 101 for c in chunks)
+
+
+def test_is_low_signal_comment_filters_noise_and_keeps_technical_content() -> None:
+    # Low-signal noise should be dropped.
+    assert is_low_signal_comment("") is True
+    assert is_low_signal_comment("   \n\t ") is True
+    assert is_low_signal_comment("+1") is True
+    assert is_low_signal_comment("same here!") is True
+    assert is_low_signal_comment("Any update on this?") is True
+    assert is_low_signal_comment("bump") is True
+    assert is_low_signal_comment("Thanks a lot!") is True
+    assert is_low_signal_comment("I need this too please") is True
+
+    # Medium 30-80 char noise phrases without technical signals should be dropped.
+    assert is_low_signal_comment("I am also facing the same issue in my project right now.") is True
+    assert is_low_signal_comment("Any updates on this? Would really appreciate a reply soon!") is True
+    assert is_low_signal_comment("Are there any workarounds available for this yet?") is True
+    assert is_low_signal_comment("+1 really hoping this gets prioritized soon please") is True
+
+    # Short/medium comments with code or technical signals should be preserved.
+    assert is_low_signal_comment("Any workaround for `expire_on_commit=False`?") is False
+    assert is_low_signal_comment("Use `expire_on_commit=False`") is False
+    assert is_low_signal_comment("Fixed in #412") is False
+    assert is_low_signal_comment("KeyError on session.get()") is False
+    assert is_low_signal_comment("Confirmed fixed by calling session.commit() first.") is False
+
+
+def test_chunk_issue_drops_low_signal_comments() -> None:
+    comments = [
+        _make_comment(1, 101, "+1"),
+        _make_comment(2, 101, "Any update on this?"),
+        _make_comment(3, 101, "Use `session.expire_on_commit = False`"),
+        _make_comment(4, 101, "This happens when the relationship lazy-loads after commit."),
+    ]
+    issue = _make_issue(comments=comments)
+    chunks = chunk_issue(issue, max_chars=500, overlap_chars=50)
+    comment_ids = [c.comment_id for c in chunks if c.source_type == "comment"]
+    assert comment_ids == [3, 4]
