@@ -1,5 +1,6 @@
 services:
   api:
+    image: bugmemoryai-api:latest
     build:
       context: .
       dockerfile: Dockerfile
@@ -23,9 +24,7 @@ services:
       start_period: 20s
 
   ui:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: bugmemoryai-api:latest
     container_name: bugmemory-ui
     env_file:
       - .env
