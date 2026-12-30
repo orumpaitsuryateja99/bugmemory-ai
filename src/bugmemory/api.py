@@ -8,7 +8,19 @@ from bugmemory.generator import BugReportGenerator
 from bugmemory.observability import ObservabilityClient, summarize_evidence_for_trace
 from bugmemory.retriever import HybridRetriever
 from bugmemory.router import LLMRouterError
-from bugmemory.schemas import AnalysisResponse, AnalyzeRequest, HealthResponse, Issue
+from bugmemory.schemas import (
+    AnalysisResponse,
+    AnalyzeRequest,
+    HealthResponse,
+    Issue,
+    TriageRequest,
+    TriageResponse,
+)
+from bugmemory.triage_train import (
+    AdapterNotFoundError,
+    MLXTriagePredictor,
+    TriagePredictor,
+)
 
 
 def create_app(
@@ -17,12 +29,14 @@ def create_app(
     retriever: HybridRetriever | None = None,
     generator: BugReportGenerator | None = None,
     observability: ObservabilityClient | None = None,
+    triage_predictor: TriagePredictor | None = None,
 ) -> FastAPI:
     """Create and configure the FastAPI application with injectable dependencies."""
     cfg = settings or Settings()
     active_retriever = retriever
     active_generator = generator
     active_observability = observability or ObservabilityClient.from_settings(cfg)
+    active_triage_predictor = triage_predictor
 
     def _get_retriever() -> HybridRetriever:
         nonlocal active_retriever
@@ -38,6 +52,15 @@ def create_app(
                 observability=active_observability,
             )
         return active_generator
+
+    def _get_triage_predictor() -> TriagePredictor:
+        nonlocal active_triage_predictor
+        if active_triage_predictor is None:
+            active_triage_predictor = MLXTriagePredictor(
+                base_model=cfg.triage_base_model,
+                adapter_path=cfg.triage_adapter_path,
+            )
+        return active_triage_predictor
 
     app = FastAPI(
         title="BugMemory AI",
@@ -128,6 +151,22 @@ def create_app(
 
             active_observability.record_analysis_outcome(root_span, response)
             return response
+
+    @app.post("/triage", response_model=TriageResponse)
+    def triage(request: TriageRequest) -> TriageResponse:
+        predictor = _get_triage_predictor()
+        try:
+            return predictor.predict(request)
+        except AdapterNotFoundError as exc:
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail=str(exc),
+            ) from exc
+        except RuntimeError as exc:
+            raise HTTPException(
+                status_code=status.HTTP_502_BAD_GATEWAY,
+                detail=f"Triage inference failed: {exc}",
+            ) from exc
 
     return app
 

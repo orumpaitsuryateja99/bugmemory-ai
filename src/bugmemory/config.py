@@ -128,6 +128,26 @@ class Settings(BaseSettings):
         ge=0,
         description="Minimum top RRF score required before calling the LLM",
     )
+    triage_data_dir: Path = Field(
+        default=Path("data/triage"),
+        description="Directory containing train/valid/test JSONL files for triage LoRA",
+    )
+    triage_adapter_path: Path = Field(
+        default=Path("adapters/triage_lora"),
+        description="Directory containing trained MLX LoRA adapter weights",
+    )
+    triage_base_model: str = Field(
+        default="mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+        description="Default MLX base model for local LoRA bug-triage fine-tuning",
+    )
+    mlflow_tracking_uri: str = Field(
+        default="mlruns",
+        description="Local MLflow tracking directory or URI for triage experiments",
+    )
+    mlflow_experiment_name: str = Field(
+        default="bugmemory-triage",
+        description="MLflow experiment name for triage fine-tuning runs",
+    )
 
     @field_validator("llm_fallback_models", mode="before")
     @classmethod

@@ -1,8 +1,10 @@
 # Secrets & environment
 .env
 
-# Local databases
+# Local databases & ML artifacts
 data/
+mlruns/
+adapters/
 *.db
 *.db-shm
 *.db-wal

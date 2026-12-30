@@ -222,3 +222,52 @@ class HealthResponse(BaseModel):
     db_issues: int = Field(ge=0)
     chroma_ready: bool
     bm25_ready: bool
+
+
+TriageCategory = Literal[
+    "validation",
+    "relationships",
+    "migrations_schema",
+    "queries_async",
+    "typing_other",
+]
+TriageSeverity = Literal["high", "medium", "low"]
+
+
+class TriagePrediction(BaseModel):
+    """Structured triage label prediction for a GitHub issue."""
+
+    category: TriageCategory
+    severity: TriageSeverity
+
+
+class TriageRequest(BaseModel):
+    """Request payload for `POST /triage`."""
+
+    title: str = Field(min_length=1, description="Issue title to classify")
+    body: str = Field(default="", description="Optional issue body description")
+    labels: list[str] = Field(
+        default_factory=list,
+        description="Optional GitHub labels attached to the issue",
+    )
+
+
+class TriageResponse(BaseModel):
+    """Response payload returned by `POST /triage`."""
+
+    category: TriageCategory
+    severity: TriageSeverity
+    model_used: str
+    latency_ms: float = Field(ge=0.0)
+
+
+class TriageEvalMetrics(BaseModel):
+    """Evaluation metrics comparing zero-shot base vs. LoRA triage models."""
+
+    macro_f1: float = Field(ge=0.0, le=1.0)
+    category_macro_f1: float = Field(ge=0.0, le=1.0)
+    severity_macro_f1: float = Field(ge=0.0, le=1.0)
+    accuracy: float = Field(ge=0.0, le=1.0)
+    valid_json_rate: float = Field(ge=0.0, le=1.0)
+    p50_latency_ms: float = Field(ge=0.0)
+    num_samples: int = Field(ge=0)
