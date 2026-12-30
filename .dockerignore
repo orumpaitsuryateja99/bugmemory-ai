@@ -1,0 +1,27 @@
+# Version control & local tooling
+.git
+.github
+.gitignore
+.venv
+__pycache__
+*.py[cod]
+.pytest_cache
+.mypy_cache
+.ruff_cache
+dist
+build
+*.egg-info
+
+# Secrets & local runtime data
+.env
+data/
+mlruns/
+adapters/
+*.db
+*.db-shm
+*.db-wal
+
+# Docs / eval artifacts not required in runtime image
+tests/
+eval/
+AGENTS.md
