@@ -1,0 +1,1446 @@
+{
+  "generated_at": "2026-12-30T04:49:59.132105Z",
+  "dataset_path": "eval/dataset.json",
+  "top_k": 5,
+  "with_llm": false,
+  "thresholds": {
+    "keyword": 0.5,
+    "dense": 0.25,
+    "hybrid": 0.015
+  },
+  "metrics": [
+    {
+      "mode": "keyword",
+      "num_in_scope": 20,
+      "num_out_of_scope": 5,
+      "recall_at_5": 0.95,
+      "mrr": 0.8666666666666668,
+      "p50_latency_ms": 2.432790999591816,
+      "p95_latency_ms": 3.104208601871505,
+      "abstention_hits": 0,
+      "abstention_accuracy": 0.0
+    },
+    {
+      "mode": "dense",
+      "num_in_scope": 20,
+      "num_out_of_scope": 5,
+      "recall_at_5": 1.0,
+      "mrr": 0.9375,
+      "p50_latency_ms": 4.900375002762303,
+      "p95_latency_ms": 40.59547479846512,
+      "abstention_hits": 0,
+      "abstention_accuracy": 0.0
+    },
+    {
+      "mode": "hybrid",
+      "num_in_scope": 20,
+      "num_out_of_scope": 5,
+      "recall_at_5": 1.0,
+      "mrr": 0.95,
+      "p50_latency_ms": 7.746000002953224,
+      "p95_latency_ms": 9.100849996320903,
+      "abstention_hits": 0,
+      "abstention_accuracy": 0.0
+    }
+  ],
+  "results": [
+    {
+      "query_id": "q01",
+      "mode": "keyword",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        5350831633
+      ],
+      "retrieved_issue_ids": [
+        5350831633
+      ],
+      "top_score": 36.85818429655328,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 3.132167003059294,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q02",
+      "mode": "keyword",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        4911123957
+      ],
+      "retrieved_issue_ids": [
+        4911123957,
+        1561306134,
+        987845129,
+        5350831633
+      ],
+      "top_score": 36.51040206042931,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 3.447125003731344,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q03",
+      "mode": "keyword",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        5424071140
+      ],
+      "retrieved_issue_ids": [
+        5424071140,
+        981822256,
+        996186295,
+        1241789507
+      ],
+      "top_score": 33.338594912389425,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 2.455415997246746,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q04",
+      "mode": "keyword",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        4871504198
+      ],
+      "retrieved_issue_ids": [
+        4871504198,
+        1380189959
+      ],
+      "top_score": 43.34445771322742,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 2.9923749971203506,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q05",
+      "mode": "keyword",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        3555212880
+      ],
+      "retrieved_issue_ids": [
+        3555212880
+      ],
+      "top_score": 37.34925290702135,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 2.432790999591816,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q06",
+      "mode": "keyword",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        3549625080
+      ],
+      "retrieved_issue_ids": [
+        3549625080,
+        1390890267,
+        1128459641,
+        978743328,
+        1107574201
+      ],
+      "top_score": 27.551420155697887,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 2.691542002139613,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q07",
+      "mode": "keyword",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        3512018925
+      ],
+      "retrieved_issue_ids": [
+        3555212880,
+        3512018925
+      ],
+      "top_score": 29.174556903168593,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.5,
+      "latency_ms": 2.5557920016581193,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q08",
+      "mode": "keyword",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        3355662692
+      ],
+      "retrieved_issue_ids": [
+        3355662692,
+        1302227975
+      ],
+      "top_score": 20.925737329057274,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 1.7101670018746518,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q09",
+      "mode": "keyword",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        1561306134
+      ],
+      "retrieved_issue_ids": [
+        1561306134,
+        3512018925
+      ],
+      "top_score": 35.840643590798074,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 2.901874999224674,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q10",
+      "mode": "keyword",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        1534043246
+      ],
+      "retrieved_issue_ids": [
+        1107574201,
+        1083746904,
+        1534043246
+      ],
+      "top_score": 18.63984252410251,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.3333333333333333,
+      "latency_ms": 2.338582999072969,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q11",
+      "mode": "keyword",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        1421893693
+      ],
+      "retrieved_issue_ids": [
+        1421893693,
+        1083746904,
+        978743328,
+        1436907185
+      ],
+      "top_score": 21.546043155200486,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 2.3037920036586,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q12",
+      "mode": "keyword",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        1410626181
+      ],
+      "retrieved_issue_ids": [
+        1410626181,
+        1153452410,
+        987845129,
+        1326922646,
+        5350831633
+      ],
+      "top_score": 14.876776844445189,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 1.978250002139248,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q13",
+      "mode": "keyword",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        1390890267
+      ],
+      "retrieved_issue_ids": [
+        981822256,
+        983867638,
+        982025933
+      ],
+      "top_score": 19.609142621682835,
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "latency_ms": 2.5494169967714697,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q14",
+      "mode": "keyword",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        1363030610
+      ],
+      "retrieved_issue_ids": [
+        1363030610,
+        1436907185,
+        980697415
+      ],
+      "top_score": 28.00995607235255,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 2.8224999987287447,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q15",
+      "mode": "keyword",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        1326922646
+      ],
+      "retrieved_issue_ids": [
+        987845129,
+        1326922646,
+        978553881,
+        4911123957,
+        1410626181
+      ],
+      "top_score": 16.492496399992355,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.5,
+      "latency_ms": 2.0786250024684705,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q16",
+      "mode": "keyword",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        1303759762
+      ],
+      "retrieved_issue_ids": [
+        1303759762,
+        5350831633,
+        1190755493
+      ],
+      "top_score": 22.088218156805976,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 1.9029169998248108,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q17",
+      "mode": "keyword",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        1233164135
+      ],
+      "retrieved_issue_ids": [
+        1233164135,
+        4871504198
+      ],
+      "top_score": 36.22032839438446,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 2.901250001741573,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q18",
+      "mode": "keyword",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        1204410009
+      ],
+      "retrieved_issue_ids": [
+        1204410009,
+        1040124050,
+        981822256,
+        1526331022
+      ],
+      "top_score": 20.11892667429097,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 1.8832499990821816,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q19",
+      "mode": "keyword",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        1184826393
+      ],
+      "retrieved_issue_ids": [
+        1184826393,
+        1192647815
+      ],
+      "top_score": 56.48166696297102,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 2.96024999988731,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q20",
+      "mode": "keyword",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        1162151707
+      ],
+      "retrieved_issue_ids": [
+        1162151707,
+        1057826277,
+        1153452410
+      ],
+      "top_score": 43.78617231606524,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 2.4313329995493405,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "oos01",
+      "mode": "keyword",
+      "expected_abstain": true,
+      "expected_issue_ids": [],
+      "retrieved_issue_ids": [
+        981822256,
+        1352996456
+      ],
+      "top_score": 12.254229074533267,
+      "recall_at_5": null,
+      "reciprocal_rank": null,
+      "latency_ms": 2.0252499962225556,
+      "abstained": false,
+      "abstention_correct": false
+    },
+    {
+      "query_id": "oos02",
+      "mode": "keyword",
+      "expected_abstain": true,
+      "expected_issue_ids": [],
+      "retrieved_issue_ids": [
+        999896400,
+        981746165,
+        1124342059,
+        1303759762,
+        995776922
+      ],
+      "top_score": 16.480094376249806,
+      "recall_at_5": null,
+      "reciprocal_rank": null,
+      "latency_ms": 2.420209006231744,
+      "abstained": false,
+      "abstention_correct": false
+    },
+    {
+      "query_id": "oos03",
+      "mode": "keyword",
+      "expected_abstain": true,
+      "expected_issue_ids": [],
+      "retrieved_issue_ids": [
+        995776922,
+        5097983998,
+        981822256,
+        990702413
+      ],
+      "top_score": 8.965667727019529,
+      "recall_at_5": null,
+      "reciprocal_rank": null,
+      "latency_ms": 1.4854589971946552,
+      "abstained": false,
+      "abstention_correct": false
+    },
+    {
+      "query_id": "oos04",
+      "mode": "keyword",
+      "expected_abstain": true,
+      "expected_issue_ids": [],
+      "retrieved_issue_ids": [
+        1192647815,
+        1390890267,
+        987159926,
+        983867638
+      ],
+      "top_score": 17.590369198875862,
+      "recall_at_5": null,
+      "reciprocal_rank": null,
+      "latency_ms": 2.9624589951708913,
+      "abstained": false,
+      "abstention_correct": false
+    },
+    {
+      "query_id": "oos05",
+      "mode": "keyword",
+      "expected_abstain": true,
+      "expected_issue_ids": [],
+      "retrieved_issue_ids": [
+        1303759762,
+        1190755493
+      ],
+      "top_score": 13.849906276598038,
+      "recall_at_5": null,
+      "reciprocal_rank": null,
+      "latency_ms": 2.363250001508277,
+      "abstained": false,
+      "abstention_correct": false
+    },
+    {
+      "query_id": "q01",
+      "mode": "dense",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        5350831633
+      ],
+      "retrieved_issue_ids": [
+        5350831633,
+        1005311486,
+        1040124050
+      ],
+      "top_score": 0.5487885475158691,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 6.924208006239496,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q02",
+      "mode": "dense",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        4911123957
+      ],
+      "retrieved_issue_ids": [
+        4911123957,
+        1153452410,
+        1241789507,
+        980697415
+      ],
+      "top_score": 0.7931766510009766,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 477.71212500083493,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q03",
+      "mode": "dense",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        5424071140
+      ],
+      "retrieved_issue_ids": [
+        5424071140,
+        4911123957,
+        1410626181,
+        981822256
+      ],
+      "top_score": 0.7668313384056091,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 42.755832997499965,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q04",
+      "mode": "dense",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        4871504198
+      ],
+      "retrieved_issue_ids": [
+        4871504198,
+        2266346114
+      ],
+      "top_score": 0.7203125357627869,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 7.885874998464715,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q05",
+      "mode": "dense",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        3555212880
+      ],
+      "retrieved_issue_ids": [
+        3555212880
+      ],
+      "top_score": 0.8365013003349304,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 31.954042002325878,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q06",
+      "mode": "dense",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        3549625080
+      ],
+      "retrieved_issue_ids": [
+        3549625080,
+        1302227975,
+        1028126932,
+        1057826277,
+        1390890267
+      ],
+      "top_score": 0.6490612030029297,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 5.2427500049816445,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q07",
+      "mode": "dense",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        3512018925
+      ],
+      "retrieved_issue_ids": [
+        1190755493,
+        1363030610,
+        3555212880,
+        3512018925
+      ],
+      "top_score": 0.7621440887451172,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.25,
+      "latency_ms": 5.022249999456108,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q08",
+      "mode": "dense",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        3355662692
+      ],
+      "retrieved_issue_ids": [
+        3355662692,
+        1302227975
+      ],
+      "top_score": 0.7534947991371155,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 4.948666995915119,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q09",
+      "mode": "dense",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        1561306134
+      ],
+      "retrieved_issue_ids": [
+        1561306134,
+        1054334238,
+        1441737255,
+        1516330175
+      ],
+      "top_score": 0.5945316553115845,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 5.007624997233506,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q10",
+      "mode": "dense",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        1534043246
+      ],
+      "retrieved_issue_ids": [
+        1534043246,
+        1064902696,
+        1083746904
+      ],
+      "top_score": 0.6692272424697876,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 4.393666997202672,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q11",
+      "mode": "dense",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        1421893693
+      ],
+      "retrieved_issue_ids": [
+        1421893693,
+        1154247382
+      ],
+      "top_score": 0.5861374735832214,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 4.3872499954886734,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q12",
+      "mode": "dense",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        1410626181
+      ],
+      "retrieved_issue_ids": [
+        1410626181,
+        5350831633,
+        1190755493,
+        995839333
+      ],
+      "top_score": 0.7391215562820435,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 4.474875000596512,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q13",
+      "mode": "dense",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        1390890267
+      ],
+      "retrieved_issue_ids": [
+        1390890267,
+        981822256
+      ],
+      "top_score": 0.6852074265480042,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 5.208957998547703,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q14",
+      "mode": "dense",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        1363030610
+      ],
+      "retrieved_issue_ids": [
+        1436907185,
+        1363030610,
+        980697415,
+        1263243629
+      ],
+      "top_score": 0.6442967057228088,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.5,
+      "latency_ms": 5.339250004908536,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q15",
+      "mode": "dense",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        1326922646
+      ],
+      "retrieved_issue_ids": [
+        1326922646,
+        1390890267,
+        1436907185,
+        981822256,
+        980697415
+      ],
+      "top_score": 0.5426332354545593,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 4.691917005402502,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q16",
+      "mode": "dense",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        1303759762
+      ],
+      "retrieved_issue_ids": [
+        1303759762
+      ],
+      "top_score": 0.6721228361129761,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 4.796417000761721,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q17",
+      "mode": "dense",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        1233164135
+      ],
+      "retrieved_issue_ids": [
+        1233164135
+      ],
+      "top_score": 0.6359465718269348,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 4.900375002762303,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q18",
+      "mode": "dense",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        1204410009
+      ],
+      "retrieved_issue_ids": [
+        1204410009,
+        1190755493,
+        1153452410
+      ],
+      "top_score": 0.8133977651596069,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 5.612792003375944,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q19",
+      "mode": "dense",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        1184826393
+      ],
+      "retrieved_issue_ids": [
+        1184826393
+      ],
+      "top_score": 0.8098989725112915,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 4.167166996921878,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q20",
+      "mode": "dense",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        1162151707
+      ],
+      "retrieved_issue_ids": [
+        1162151707,
+        1450372979
+      ],
+      "top_score": 0.6978073716163635,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 4.428874999575783,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "oos01",
+      "mode": "dense",
+      "expected_abstain": true,
+      "expected_issue_ids": [],
+      "retrieved_issue_ids": [
+        2266346114,
+        1104639543,
+        1204410009,
+        1062950520,
+        1023840168
+      ],
+      "top_score": 0.324623703956604,
+      "recall_at_5": null,
+      "reciprocal_rank": null,
+      "latency_ms": 4.364499996881932,
+      "abstained": false,
+      "abstention_correct": false
+    },
+    {
+      "query_id": "oos02",
+      "mode": "dense",
+      "expected_abstain": true,
+      "expected_issue_ids": [],
+      "retrieved_issue_ids": [
+        1083746904,
+        1128459641,
+        1558589594
+      ],
+      "top_score": 0.3362407088279724,
+      "recall_at_5": null,
+      "reciprocal_rank": null,
+      "latency_ms": 4.449207997822668,
+      "abstained": false,
+      "abstention_correct": false
+    },
+    {
+      "query_id": "oos03",
+      "mode": "dense",
+      "expected_abstain": true,
+      "expected_issue_ids": [],
+      "retrieved_issue_ids": [
+        990702413,
+        983867638,
+        995839333,
+        5350831633
+      ],
+      "top_score": 0.32047104835510254,
+      "recall_at_5": null,
+      "reciprocal_rank": null,
+      "latency_ms": 4.163290999713354,
+      "abstained": false,
+      "abstention_correct": false
+    },
+    {
+      "query_id": "oos04",
+      "mode": "dense",
+      "expected_abstain": true,
+      "expected_issue_ids": [],
+      "retrieved_issue_ids": [
+        1083746904,
+        1826332448
+      ],
+      "top_score": 0.4080910086631775,
+      "recall_at_5": null,
+      "reciprocal_rank": null,
+      "latency_ms": 4.082250001374632,
+      "abstained": false,
+      "abstention_correct": false
+    },
+    {
+      "query_id": "oos05",
+      "mode": "dense",
+      "expected_abstain": true,
+      "expected_issue_ids": [],
+      "retrieved_issue_ids": [
+        983768678,
+        1184826393,
+        1526331022,
+        1390890267,
+        1062950520
+      ],
+      "top_score": 0.4138798713684082,
+      "recall_at_5": null,
+      "reciprocal_rank": null,
+      "latency_ms": 4.352875002950896,
+      "abstained": false,
+      "abstention_correct": false
+    },
+    {
+      "query_id": "q01",
+      "mode": "hybrid",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        5350831633
+      ],
+      "retrieved_issue_ids": [
+        5350831633
+      ],
+      "top_score": 0.03278688524590164,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 7.625917001860216,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q02",
+      "mode": "hybrid",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        4911123957
+      ],
+      "retrieved_issue_ids": [
+        4911123957,
+        1162151707,
+        1153452410,
+        1561306134
+      ],
+      "top_score": 0.03278688524590164,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 8.618375002697576,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q03",
+      "mode": "hybrid",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        5424071140
+      ],
+      "retrieved_issue_ids": [
+        5424071140,
+        981822256,
+        1038874593
+      ],
+      "top_score": 0.03278688524590164,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 8.6959999971441,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q04",
+      "mode": "hybrid",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        4871504198
+      ],
+      "retrieved_issue_ids": [
+        4871504198,
+        2266346114
+      ],
+      "top_score": 0.03252247488101534,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 9.11324999469798,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q05",
+      "mode": "hybrid",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        3555212880
+      ],
+      "retrieved_issue_ids": [
+        3555212880
+      ],
+      "top_score": 0.03278688524590164,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 7.679125003051013,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q06",
+      "mode": "hybrid",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        3549625080
+      ],
+      "retrieved_issue_ids": [
+        3549625080,
+        1390890267,
+        4911123957,
+        1128459641,
+        999896400
+      ],
+      "top_score": 0.03278688524590164,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 8.254166001279373,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q07",
+      "mode": "hybrid",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        3512018925
+      ],
+      "retrieved_issue_ids": [
+        3555212880,
+        3512018925,
+        1561306134,
+        1190755493
+      ],
+      "top_score": 0.03125763125763126,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.5,
+      "latency_ms": 11.26141599524999,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q08",
+      "mode": "hybrid",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        3355662692
+      ],
+      "retrieved_issue_ids": [
+        3355662692,
+        1302227975
+      ],
+      "top_score": 0.03252247488101534,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 8.462124998914078,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q09",
+      "mode": "hybrid",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        1561306134
+      ],
+      "retrieved_issue_ids": [
+        1561306134,
+        3555212880
+      ],
+      "top_score": 0.03252247488101534,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 7.746000002953224,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q10",
+      "mode": "hybrid",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        1534043246
+      ],
+      "retrieved_issue_ids": [
+        1534043246,
+        1107574201,
+        1083746904
+      ],
+      "top_score": 0.03177805800756621,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 8.36212500144029,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q11",
+      "mode": "hybrid",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        1421893693
+      ],
+      "retrieved_issue_ids": [
+        1421893693,
+        2266346114,
+        987845129,
+        1083746904
+      ],
+      "top_score": 0.03278688524590164,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 8.578459004638717,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q12",
+      "mode": "hybrid",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        1410626181
+      ],
+      "retrieved_issue_ids": [
+        1410626181,
+        5350831633,
+        1153452410
+      ],
+      "top_score": 0.03278688524590164,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 7.621083001140505,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q13",
+      "mode": "hybrid",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        1390890267
+      ],
+      "retrieved_issue_ids": [
+        981822256,
+        1390890267,
+        983867638
+      ],
+      "top_score": 0.029910714285714284,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.5,
+      "latency_ms": 8.569249999709427,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q14",
+      "mode": "hybrid",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        1363030610
+      ],
+      "retrieved_issue_ids": [
+        1363030610,
+        980697415
+      ],
+      "top_score": 0.031099324975891997,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 7.937207999930251,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q15",
+      "mode": "hybrid",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        1326922646
+      ],
+      "retrieved_issue_ids": [
+        1326922646,
+        1410626181,
+        987845129,
+        1390890267
+      ],
+      "top_score": 0.03252247488101534,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 7.246625005791429,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q16",
+      "mode": "hybrid",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        1303759762
+      ],
+      "retrieved_issue_ids": [
+        1303759762,
+        5350831633,
+        980697415
+      ],
+      "top_score": 0.03278688524590164,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 6.844957999419421,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q17",
+      "mode": "hybrid",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        1233164135
+      ],
+      "retrieved_issue_ids": [
+        1233164135
+      ],
+      "top_score": 0.032266458495966696,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 7.524249995185528,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q18",
+      "mode": "hybrid",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        1204410009
+      ],
+      "retrieved_issue_ids": [
+        1204410009,
+        1040124050
+      ],
+      "top_score": 0.03278688524590164,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 7.023750004009344,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q19",
+      "mode": "hybrid",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        1184826393
+      ],
+      "retrieved_issue_ids": [
+        1184826393,
+        1263243629
+      ],
+      "top_score": 0.03252247488101534,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 9.051250002812594,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "q20",
+      "mode": "hybrid",
+      "expected_abstain": false,
+      "expected_issue_ids": [
+        1162151707
+      ],
+      "retrieved_issue_ids": [
+        1162151707,
+        1057826277
+      ],
+      "top_score": 0.03278688524590164,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 8.040250002522953,
+      "abstained": false,
+      "abstention_correct": null
+    },
+    {
+      "query_id": "oos01",
+      "mode": "hybrid",
+      "expected_abstain": true,
+      "expected_issue_ids": [],
+      "retrieved_issue_ids": [
+        2266346114,
+        981822256,
+        1352996456,
+        1104639543,
+        1204410009
+      ],
+      "top_score": 0.01639344262295082,
+      "recall_at_5": null,
+      "reciprocal_rank": null,
+      "latency_ms": 6.458625000959728,
+      "abstained": false,
+      "abstention_correct": false
+    },
+    {
+      "query_id": "oos02",
+      "mode": "hybrid",
+      "expected_abstain": true,
+      "expected_issue_ids": [],
+      "retrieved_issue_ids": [
+        1558589594,
+        999896400,
+        1083746904,
+        1128459641,
+        981746165
+      ],
+      "top_score": 0.0273972602739726,
+      "recall_at_5": null,
+      "reciprocal_rank": null,
+      "latency_ms": 6.716417003190145,
+      "abstained": false,
+      "abstention_correct": false
+    },
+    {
+      "query_id": "oos03",
+      "mode": "hybrid",
+      "expected_abstain": true,
+      "expected_issue_ids": [],
+      "retrieved_issue_ids": [
+        990702413,
+        979315711,
+        995776922,
+        983867638
+      ],
+      "top_score": 0.028790389395194696,
+      "recall_at_5": null,
+      "reciprocal_rank": null,
+      "latency_ms": 6.571874997462146,
+      "abstained": false,
+      "abstention_correct": false
+    },
+    {
+      "query_id": "oos04",
+      "mode": "hybrid",
+      "expected_abstain": true,
+      "expected_issue_ids": [],
+      "retrieved_issue_ids": [
+        1826332448,
+        1192647815,
+        1083746904,
+        1390890267
+      ],
+      "top_score": 0.028958333333333336,
+      "recall_at_5": null,
+      "reciprocal_rank": null,
+      "latency_ms": 7.703499999479391,
+      "abstained": false,
+      "abstention_correct": false
+    },
+    {
+      "query_id": "oos05",
+      "mode": "hybrid",
+      "expected_abstain": true,
+      "expected_issue_ids": [],
+      "retrieved_issue_ids": [
+        1303759762,
+        983768678,
+        1184826393,
+        1190755493
+      ],
+      "top_score": 0.02797339593114241,
+      "recall_at_5": null,
+      "reciprocal_rank": null,
+      "latency_ms": 7.718374996329658,
+      "abstained": false,
+      "abstention_correct": false
+    }
+  ]
+}

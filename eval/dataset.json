@@ -1,0 +1,177 @@
+[
+  {
+    "id": "q01",
+    "query": "My shallow copy of a saved table row silently drops field edits when I commit the session without raising any exception",
+    "expected_issue_ids": [5350831633],
+    "expected_abstain": false,
+    "notes": "sqlmodel#2087: model_copy(deep=False) shares SQLAlchemy InstanceState"
+  },
+  {
+    "id": "q02",
+    "query": "Setting a custom SQLAlchemy registry alongside table=True ends up putting a boolean into model_config and the class is never mapped",
+    "expected_issue_ids": [4911123957],
+    "expected_abstain": false,
+    "notes": "sqlmodel#2046: table=True with custom registry="
+  },
+  {
+    "id": "q03",
+    "query": "Type checker complains that SQLModelConfig is private when I annotate model_config using ConfigDict or a dict",
+    "expected_issue_ids": [5424071140],
+    "expected_abstain": false,
+    "notes": "sqlmodel#2091: SQLModelConfig not publicly exported"
+  },
+  {
+    "id": "q04",
+    "query": "Calling .scalars() on the result of session.exec() with a .union() query fails static type checking even though it runs fine",
+    "expected_issue_ids": [4871504198],
+    "expected_abstain": false,
+    "notes": "sqlmodel#2040: no typed path to .scalars() for compound select union"
+  },
+  {
+    "id": "q05",
+    "query": "After upgrading to Pydantic 2.12, table constraints stop getting generated for fields declared with typing.Annotated",
+    "expected_issue_ids": [3555212880],
+    "expected_abstain": false,
+    "notes": "sqlmodel#1623: Annotated types fail to create DB constraints after Pydantic 2.12.0"
+  },
+  {
+    "id": "q06",
+    "query": "Defining a basic Hero table model crashes with NotImplementedError when running on Python 3.14",
+    "expected_issue_ids": [3549625080],
+    "expected_abstain": false,
+    "notes": "sqlmodel#1618: Python 3.14 NotImplementedError"
+  },
+  {
+    "id": "q07",
+    "query": "SQLAlchemy throws an error saying it cannot assemble primary key columns for my mapped table model",
+    "expected_issue_ids": [3512018925],
+    "expected_abstain": false,
+    "notes": "sqlmodel#1606: could not assemble any primary key columns"
+  },
+  {
+    "id": "q08",
+    "query": "Field alias parameter stopped behaving properly after moving to Pydantic v2",
+    "expected_issue_ids": [3355662692],
+    "expected_abstain": false,
+    "notes": "sqlmodel#1536: Field(alias=\"\") doesn't work with Pydantic V2"
+  },
+  {
+    "id": "q09",
+    "query": "Why does my primary key column not show up first in the generated database table when other columns use sa_column?",
+    "expected_issue_ids": [1561306134],
+    "expected_abstain": false,
+    "notes": "sqlmodel#542: column ordering prioritizes fields with sa_column"
+  },
+  {
+    "id": "q10",
+    "query": "After class creation finishes, type hints on Relationship attributes seem to vanish from annotations",
+    "expected_issue_ids": [1534043246],
+    "expected_abstain": false,
+    "notes": "sqlmodel#530: Relationship type annotations disappear"
+  },
+  {
+    "id": "q11",
+    "query": "Related child rows are not being removed automatically when deleting the parent object inside AsyncSession",
+    "expected_issue_ids": [1421893693],
+    "expected_abstain": false,
+    "notes": "sqlmodel#480: delete cascade not working in AsyncSession"
+  },
+  {
+    "id": "q12",
+    "query": "When I subclass a table model, SQLAlchemy stops tracking attribute mutations on instances",
+    "expected_issue_ids": [1410626181],
+    "expected_abstain": false,
+    "notes": "sqlmodel#468: inheritance breaks SQLAlchemy mutation tracking"
+  },
+  {
+    "id": "q13",
+    "query": "Invalid field types are accepted without raising a ValidationError whenever table=True is enabled on the model",
+    "expected_issue_ids": [1390890267],
+    "expected_abstain": false,
+    "notes": "sqlmodel#453: table=True does not validate data"
+  },
+  {
+    "id": "q14",
+    "query": "Joined table inheritance raises an error that the subclass is not mapped with a polymorphic identity",
+    "expected_issue_ids": [1363030610],
+    "expected_abstain": false,
+    "notes": "sqlmodel#438: not mapped with polymorphic identity"
+  },
+  {
+    "id": "q15",
+    "query": "Overriding __init_subclass__ on a custom base class behaves unexpectedly when inherited by a model",
+    "expected_issue_ids": [1326922646],
+    "expected_abstain": false,
+    "notes": "sqlmodel#395: __init_subclass__ not working as expected"
+  },
+  {
+    "id": "q16",
+    "query": "Internal _sa_instance_state attribute disappears whenever one table instance is nested inside another",
+    "expected_issue_ids": [1303759762],
+    "expected_abstain": false,
+    "notes": "sqlmodel#375: _sa_instance_state dropped when nested"
+  },
+  {
+    "id": "q17",
+    "query": "Selecting only a subset of columns returns plain Row tuples instead of ORM model instances, and load_only fails",
+    "expected_issue_ids": [1233164135],
+    "expected_abstain": false,
+    "notes": "sqlmodel#337: select specific columns returning Row objects"
+  },
+  {
+    "id": "q18",
+    "query": "Defining a SQLAlchemy hybrid_property on my model triggers a CompileError during query execution",
+    "expected_issue_ids": [1204410009],
+    "expected_abstain": false,
+    "notes": "sqlmodel#299: hybrid_property leads to CompileError"
+  },
+  {
+    "id": "q19",
+    "query": "Changing a column type from str to EmailStr causes alembic revision --autogenerate to exit with status 1 and no traceback",
+    "expected_issue_ids": [1184826393],
+    "expected_abstain": false,
+    "notes": "sqlmodel#289: EmailStr breaks alembic autogenerate"
+  },
+  {
+    "id": "q20",
+    "query": "What is the recommended pattern for maintaining two separate Metadata objects to connect to two different databases?",
+    "expected_issue_ids": [1162151707],
+    "expected_abstain": false,
+    "notes": "sqlmodel#264: two different metadata for two databases"
+  },
+  {
+    "id": "oos01",
+    "query": "Kubernetes pod keeps entering CrashLoopBackOff because the liveness probe times out after TLS certificate rotation",
+    "expected_issue_ids": [],
+    "expected_abstain": true,
+    "notes": "Out-of-scope: Kubernetes networking / probes"
+  },
+  {
+    "id": "oos02",
+    "query": "React 18 hydration mismatch warning when rendering a browser locale date string inside a Next.js server component",
+    "expected_issue_ids": [],
+    "expected_abstain": true,
+    "notes": "Out-of-scope: Frontend React/Next.js SSR"
+  },
+  {
+    "id": "oos03",
+    "query": "Redis Cluster MOVED redirection storm happens during manual hash slot migration between shards",
+    "expected_issue_ids": [],
+    "expected_abstain": true,
+    "notes": "Out-of-scope: Redis Cluster administration"
+  },
+  {
+    "id": "oos04",
+    "query": "Rust borrow checker rejects a mutable reference held across an await point inside a Tokio spawned future",
+    "expected_issue_ids": [],
+    "expected_abstain": true,
+    "notes": "Out-of-scope: Rust async lifetimes"
+  },
+  {
+    "id": "oos05",
+    "query": "SwiftUI GeometryReader triggers an infinite layout pass on iOS 17 when nested inside a LazyVStack",
+    "expected_issue_ids": [],
+    "expected_abstain": true,
+    "notes": "Out-of-scope: iOS SwiftUI layout"
+  }
+]
