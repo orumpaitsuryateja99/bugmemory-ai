@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T05:04:27.842297Z",
+  "generated_at": "2026-12-31T03:24:34.095851Z",
   "dataset_path": "eval/dataset.json",
   "top_k": 5,
   "with_llm": false,
@@ -15,8 +15,8 @@
       "num_out_of_scope": 5,
       "recall_at_5": 0.95,
       "mrr": 0.8666666666666668,
-      "p50_latency_ms": 2.531333993829321,
-      "p95_latency_ms": 3.310741197492461,
+      "p50_latency_ms": 3.4182090021204203,
+      "p95_latency_ms": 4.763917002128436,
       "abstention_hits": 0,
       "abstention_accuracy": 0.0
     },
@@ -26,8 +26,8 @@
       "num_out_of_scope": 5,
       "recall_at_5": 1.0,
       "mrr": 0.9375,
-      "p50_latency_ms": 6.369708004058339,
-      "p95_latency_ms": 8.69246720103547,
+      "p50_latency_ms": 9.051457993336953,
+      "p95_latency_ms": 10.457274598593358,
       "abstention_hits": 5,
       "abstention_accuracy": 1.0
     },
@@ -37,8 +37,8 @@
       "num_out_of_scope": 5,
       "recall_at_5": 1.0,
       "mrr": 0.95,
-      "p50_latency_ms": 7.7778329941793345,
-      "p95_latency_ms": 9.405516598781105,
+      "p50_latency_ms": 12.809833002393134,
+      "p95_latency_ms": 15.101791601045989,
       "abstention_hits": 5,
       "abstention_accuracy": 1.0
     }
@@ -58,7 +58,7 @@
       "top_dense_similarity": null,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 3.6041249986737967,
+      "latency_ms": 3.9014580033835955,
       "abstained": false,
       "abstention_correct": null
     },
@@ -79,7 +79,7 @@
       "top_dense_similarity": null,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 3.3324159958283417,
+      "latency_ms": 5.853834001754876,
       "abstained": false,
       "abstention_correct": null
     },
@@ -100,7 +100,7 @@
       "top_dense_similarity": null,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 2.8592919989023358,
+      "latency_ms": 3.9949999991222285,
       "abstained": false,
       "abstention_correct": null
     },
@@ -119,7 +119,7 @@
       "top_dense_similarity": null,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 3.2240420041489415,
+      "latency_ms": 4.812042003322858,
       "abstained": false,
       "abstention_correct": null
     },
@@ -137,7 +137,7 @@
       "top_dense_similarity": null,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 2.8958749971934594,
+      "latency_ms": 3.7545420054811984,
       "abstained": false,
       "abstention_correct": null
     },
@@ -159,7 +159,7 @@
       "top_dense_similarity": null,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 2.3746660008328035,
+      "latency_ms": 3.8273750033113174,
       "abstained": false,
       "abstention_correct": null
     },
@@ -178,7 +178,7 @@
       "top_dense_similarity": null,
       "recall_at_5": 1.0,
       "reciprocal_rank": 0.5,
-      "latency_ms": 2.656666998518631,
+      "latency_ms": 3.019541996764019,
       "abstained": false,
       "abstention_correct": null
     },
@@ -197,7 +197,7 @@
       "top_dense_similarity": null,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 1.8032919979305007,
+      "latency_ms": 2.821417001541704,
       "abstained": false,
       "abstention_correct": null
     },
@@ -216,7 +216,7 @@
       "top_dense_similarity": null,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 3.1071250050445087,
+      "latency_ms": 4.571416997350752,
       "abstained": false,
       "abstention_correct": null
     },
@@ -236,7 +236,7 @@
       "top_dense_similarity": null,
       "recall_at_5": 1.0,
       "reciprocal_rank": 0.3333333333333333,
-      "latency_ms": 2.5795000037760474,
+      "latency_ms": 2.852166995580774,
       "abstained": false,
       "abstention_correct": null
     },
@@ -257,7 +257,7 @@
       "top_dense_similarity": null,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 2.2560420038644224,
+      "latency_ms": 2.6837090044864453,
       "abstained": false,
       "abstention_correct": null
     },
@@ -279,7 +279,7 @@
       "top_dense_similarity": null,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 2.1658749974449165,
+      "latency_ms": 3.3692500001052395,
       "abstained": false,
       "abstention_correct": null
     },
@@ -299,7 +299,7 @@
       "top_dense_similarity": null,
       "recall_at_5": 0.0,
       "reciprocal_rank": 0.0,
-      "latency_ms": 2.6580420017126016,
+      "latency_ms": 4.423667000082787,
       "abstained": false,
       "abstention_correct": null
     },
@@ -319,7 +319,7 @@
       "top_dense_similarity": null,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 2.5008750017150305,
+      "latency_ms": 3.60391700087348,
       "abstained": false,
       "abstention_correct": null
     },
@@ -341,7 +341,7 @@
       "top_dense_similarity": null,
       "recall_at_5": 1.0,
       "reciprocal_rank": 0.5,
-      "latency_ms": 2.3674999974900857,
+      "latency_ms": 3.4182090021204203,
       "abstained": false,
       "abstention_correct": null
     },
@@ -361,7 +361,7 @@
       "top_dense_similarity": null,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 1.7687090003164485,
+      "latency_ms": 2.220124995801598,
       "abstained": false,
       "abstention_correct": null
     },
@@ -380,7 +380,7 @@
       "top_dense_similarity": null,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 2.537915999710094,
+      "latency_ms": 3.7671669997507706,
       "abstained": false,
       "abstention_correct": null
     },
@@ -401,7 +401,7 @@
       "top_dense_similarity": null,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 2.18762500298908,
+      "latency_ms": 2.319790997717064,
       "abstained": false,
       "abstention_correct": null
     },
@@ -420,7 +420,7 @@
       "top_dense_similarity": null,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 3.1759170014993288,
+      "latency_ms": 4.3480000022100285,
       "abstained": false,
       "abstention_correct": null
     },
@@ -440,7 +440,7 @@
       "top_dense_similarity": null,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 2.732666995143518,
+      "latency_ms": 2.7708749985322356,
       "abstained": false,
       "abstention_correct": null
     },
@@ -457,7 +457,7 @@
       "top_dense_similarity": null,
       "recall_at_5": null,
       "reciprocal_rank": null,
-      "latency_ms": 2.1760000017820857,
+      "latency_ms": 3.2553329947404563,
       "abstained": false,
       "abstention_correct": false
     },
@@ -477,7 +477,7 @@
       "top_dense_similarity": null,
       "recall_at_5": null,
       "reciprocal_rank": null,
-      "latency_ms": 2.531333993829321,
+      "latency_ms": 3.0668749968754128,
       "abstained": false,
       "abstention_correct": false
     },
@@ -496,7 +496,7 @@
       "top_dense_similarity": null,
       "recall_at_5": null,
       "reciprocal_rank": null,
-      "latency_ms": 1.8357500011916272,
+      "latency_ms": 3.2846250032889657,
       "abstained": false,
       "abstention_correct": false
     },
@@ -515,7 +515,7 @@
       "top_dense_similarity": null,
       "recall_at_5": null,
       "reciprocal_rank": null,
-      "latency_ms": 2.3521670009358786,
+      "latency_ms": 2.697124997212086,
       "abstained": false,
       "abstention_correct": false
     },
@@ -532,7 +532,7 @@
       "top_dense_similarity": null,
       "recall_at_5": null,
       "reciprocal_rank": null,
-      "latency_ms": 2.176750000216998,
+      "latency_ms": 3.7096669984748587,
       "abstained": false,
       "abstention_correct": false
     },
@@ -548,11 +548,11 @@
         1005311486,
         1040124050
       ],
-      "top_score": 0.5487886071205139,
-      "top_dense_similarity": 0.5487886071205139,
+      "top_score": 0.5487887263298035,
+      "top_dense_similarity": 0.5487887263298035,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 6.4798330058692954,
+      "latency_ms": 10.302915994543582,
       "abstained": false,
       "abstention_correct": null
     },
@@ -573,7 +573,7 @@
       "top_dense_similarity": 0.7931765913963318,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 9.31720799417235,
+      "latency_ms": 16.518333002750296,
       "abstained": false,
       "abstention_correct": null
     },
@@ -590,11 +590,11 @@
         1410626181,
         981822256
       ],
-      "top_score": 0.7668313384056091,
-      "top_dense_similarity": 0.7668313384056091,
+      "top_score": 0.7668313980102539,
+      "top_dense_similarity": 0.7668313980102539,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 8.701209000719246,
+      "latency_ms": 9.05991699983133,
       "abstained": false,
       "abstention_correct": null
     },
@@ -609,11 +609,11 @@
         4871504198,
         2266346114
       ],
-      "top_score": 0.720312774181366,
-      "top_dense_similarity": 0.720312774181366,
+      "top_score": 0.7203124761581421,
+      "top_dense_similarity": 0.7203124761581421,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 8.580959001847077,
+      "latency_ms": 9.214125006110407,
       "abstained": false,
       "abstention_correct": null
     },
@@ -627,11 +627,11 @@
       "retrieved_issue_ids": [
         3555212880
       ],
-      "top_score": 0.8365013599395752,
-      "top_dense_similarity": 0.8365013599395752,
+      "top_score": 0.8365012407302856,
+      "top_dense_similarity": 0.8365012407302856,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 6.620832995395176,
+      "latency_ms": 8.563207993574906,
       "abstained": false,
       "abstention_correct": null
     },
@@ -649,11 +649,11 @@
         1057826277,
         1390890267
       ],
-      "top_score": 0.6490612030029297,
-      "top_dense_similarity": 0.6490612030029297,
+      "top_score": 0.6490613222122192,
+      "top_dense_similarity": 0.6490613222122192,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 6.656790996203199,
+      "latency_ms": 7.004665996646509,
       "abstained": false,
       "abstention_correct": null
     },
@@ -670,11 +670,11 @@
         3555212880,
         3512018925
       ],
-      "top_score": 0.7621439695358276,
-      "top_dense_similarity": 0.7621439695358276,
+      "top_score": 0.762144148349762,
+      "top_dense_similarity": 0.762144148349762,
       "recall_at_5": 1.0,
       "reciprocal_rank": 0.25,
-      "latency_ms": 6.225958000868559,
+      "latency_ms": 9.393582993652672,
       "abstained": false,
       "abstention_correct": null
     },
@@ -689,11 +689,11 @@
         3355662692,
         1302227975
       ],
-      "top_score": 0.7534947991371155,
-      "top_dense_similarity": 0.7534947991371155,
+      "top_score": 0.7534946203231812,
+      "top_dense_similarity": 0.7534946203231812,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 5.5272079989663325,
+      "latency_ms": 9.310707995609846,
       "abstained": false,
       "abstention_correct": null
     },
@@ -710,11 +710,11 @@
         1441737255,
         1516330175
       ],
-      "top_score": 0.5945315361022949,
-      "top_dense_similarity": 0.5945315361022949,
+      "top_score": 0.5945315957069397,
+      "top_dense_similarity": 0.5945315957069397,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 6.703166996885557,
+      "latency_ms": 9.00020799599588,
       "abstained": false,
       "abstention_correct": null
     },
@@ -730,11 +730,11 @@
         1064902696,
         1083746904
       ],
-      "top_score": 0.6692271828651428,
-      "top_dense_similarity": 0.6692271828651428,
+      "top_score": 0.6692273020744324,
+      "top_dense_similarity": 0.6692273020744324,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 6.02741600596346,
+      "latency_ms": 8.288791999802925,
       "abstained": false,
       "abstention_correct": null
     },
@@ -753,7 +753,7 @@
       "top_dense_similarity": 0.5861374139785767,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 6.3776659953873605,
+      "latency_ms": 10.492665998754092,
       "abstained": false,
       "abstention_correct": null
     },
@@ -770,11 +770,11 @@
         1190755493,
         995839333
       ],
-      "top_score": 0.739121675491333,
-      "top_dense_similarity": 0.739121675491333,
+      "top_score": 0.7391214966773987,
+      "top_dense_similarity": 0.7391214966773987,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 6.348166993120685,
+      "latency_ms": 9.934832996805198,
       "abstained": false,
       "abstention_correct": null
     },
@@ -789,11 +789,11 @@
         1390890267,
         981822256
       ],
-      "top_score": 0.6852072477340698,
-      "top_dense_similarity": 0.6852072477340698,
+      "top_score": 0.6852074265480042,
+      "top_dense_similarity": 0.6852074265480042,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 5.5700409939163364,
+      "latency_ms": 10.00374999421183,
       "abstained": false,
       "abstention_correct": null
     },
@@ -810,11 +810,11 @@
         980697415,
         1263243629
       ],
-      "top_score": 0.6442968249320984,
-      "top_dense_similarity": 0.6442968249320984,
+      "top_score": 0.6442965865135193,
+      "top_dense_similarity": 0.6442965865135193,
       "recall_at_5": 1.0,
       "reciprocal_rank": 0.5,
-      "latency_ms": 5.996333995426539,
+      "latency_ms": 10.315708997950424,
       "abstained": false,
       "abstention_correct": null
     },
@@ -832,11 +832,11 @@
         981822256,
         980697415
       ],
-      "top_score": 0.5426332354545593,
-      "top_dense_similarity": 0.5426332354545593,
+      "top_score": 0.5426331162452698,
+      "top_dense_similarity": 0.5426331162452698,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 5.648667000059504,
+      "latency_ms": 7.104833995981608,
       "abstained": false,
       "abstention_correct": null
     },
@@ -850,11 +850,11 @@
       "retrieved_issue_ids": [
         1303759762
       ],
-      "top_score": 0.6721227765083313,
-      "top_dense_similarity": 0.6721227765083313,
+      "top_score": 0.6721229553222656,
+      "top_dense_similarity": 0.6721229553222656,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 8.657500002300367,
+      "latency_ms": 8.220333002100233,
       "abstained": false,
       "abstention_correct": null
     },
@@ -868,11 +868,11 @@
       "retrieved_issue_ids": [
         1233164135
       ],
-      "top_score": 0.6359464526176453,
-      "top_dense_similarity": 0.6359464526176453,
+      "top_score": 0.6359465718269348,
+      "top_dense_similarity": 0.6359465718269348,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 8.028541000385303,
+      "latency_ms": 6.500333001895342,
       "abstained": false,
       "abstention_correct": null
     },
@@ -888,11 +888,11 @@
         1190755493,
         1153452410
       ],
-      "top_score": 0.8133977651596069,
-      "top_dense_similarity": 0.8133977651596069,
+      "top_score": 0.8133975267410278,
+      "top_dense_similarity": 0.8133975267410278,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 5.494499993801583,
+      "latency_ms": 6.113542003731709,
       "abstained": false,
       "abstention_correct": null
     },
@@ -906,11 +906,11 @@
       "retrieved_issue_ids": [
         1184826393
       ],
-      "top_score": 0.809898853302002,
-      "top_dense_similarity": 0.809898853302002,
+      "top_score": 0.8098987936973572,
+      "top_dense_similarity": 0.8098987936973572,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 7.818541998858564,
+      "latency_ms": 6.917665996297728,
       "abstained": false,
       "abstention_correct": null
     },
@@ -925,11 +925,11 @@
         1162151707,
         1450372979
       ],
-      "top_score": 0.6978074312210083,
-      "top_dense_similarity": 0.6978074312210083,
+      "top_score": 0.6978074908256531,
+      "top_dense_similarity": 0.6978074908256531,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 6.369708004058339,
+      "latency_ms": 8.181457997125108,
       "abstained": false,
       "abstention_correct": null
     },
@@ -949,7 +949,7 @@
       "top_dense_similarity": 0.2987344264984131,
       "recall_at_5": null,
       "reciprocal_rank": null,
-      "latency_ms": 6.281541995122097,
+      "latency_ms": 8.341791995917447,
       "abstained": true,
       "abstention_correct": true
     },
@@ -967,7 +967,7 @@
       "top_dense_similarity": 0.3362407088279724,
       "recall_at_5": null,
       "reciprocal_rank": null,
-      "latency_ms": 5.760292006016243,
+      "latency_ms": 8.13791700056754,
       "abstained": true,
       "abstention_correct": true
     },
@@ -981,11 +981,11 @@
         983867638,
         5350831633
       ],
-      "top_score": 0.3204711079597473,
-      "top_dense_similarity": 0.3204711079597473,
+      "top_score": 0.32047098875045776,
+      "top_dense_similarity": 0.32047098875045776,
       "recall_at_5": null,
       "reciprocal_rank": null,
-      "latency_ms": 7.43545799923595,
+      "latency_ms": 9.051457993336953,
       "abstained": true,
       "abstention_correct": true
     },
@@ -998,11 +998,11 @@
         1083746904,
         1826332448
       ],
-      "top_score": 0.4080912470817566,
-      "top_dense_similarity": 0.4080912470817566,
+      "top_score": 0.40809106826782227,
+      "top_dense_similarity": 0.40809106826782227,
       "recall_at_5": null,
       "reciprocal_rank": null,
-      "latency_ms": 6.361792002280708,
+      "latency_ms": 9.419500005606096,
       "abstained": true,
       "abstention_correct": true
     },
@@ -1018,11 +1018,11 @@
         1390890267,
         1062950520
       ],
-      "top_score": 0.41388028860092163,
-      "top_dense_similarity": 0.41388028860092163,
+      "top_score": 0.41387999057769775,
+      "top_dense_similarity": 0.41387999057769775,
       "recall_at_5": null,
       "reciprocal_rank": null,
-      "latency_ms": 5.504250002559274,
+      "latency_ms": 9.235707999323495,
       "abstained": true,
       "abstention_correct": true
     },
@@ -1037,10 +1037,10 @@
         5350831633
       ],
       "top_score": 0.03278688524590164,
-      "top_dense_similarity": 0.5487886071205139,
+      "top_dense_similarity": 0.5487887263298035,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 8.832792002067436,
+      "latency_ms": 14.149249996989965,
       "abstained": false,
       "abstention_correct": null
     },
@@ -1061,7 +1061,7 @@
       "top_dense_similarity": 0.7931765913963318,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 9.486874994763639,
+      "latency_ms": 14.972958000726067,
       "abstained": false,
       "abstention_correct": null
     },
@@ -1078,10 +1078,10 @@
         1038874593
       ],
       "top_score": 0.03278688524590164,
-      "top_dense_similarity": 0.7668313384056091,
+      "top_dense_similarity": 0.7668313980102539,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 8.786708996922243,
+      "latency_ms": 14.89945800130954,
       "abstained": false,
       "abstention_correct": null
     },
@@ -1097,10 +1097,10 @@
         2266346114
       ],
       "top_score": 0.03252247488101534,
-      "top_dense_similarity": 0.720312774181366,
+      "top_dense_similarity": 0.7203124761581421,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 9.444374998565763,
+      "latency_ms": 13.625708998006303,
       "abstained": false,
       "abstention_correct": null
     },
@@ -1115,10 +1115,10 @@
         3555212880
       ],
       "top_score": 0.03278688524590164,
-      "top_dense_similarity": 0.8365013599395752,
+      "top_dense_similarity": 0.8365012407302856,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 7.49550000182353,
+      "latency_ms": 11.83729199692607,
       "abstained": false,
       "abstention_correct": null
     },
@@ -1137,10 +1137,10 @@
         999896400
       ],
       "top_score": 0.03278688524590164,
-      "top_dense_similarity": 0.6490612030029297,
+      "top_dense_similarity": 0.6490613222122192,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 8.056874998146668,
+      "latency_ms": 13.056416006293148,
       "abstained": false,
       "abstention_correct": null
     },
@@ -1158,10 +1158,10 @@
         1190755493
       ],
       "top_score": 0.03125763125763126,
-      "top_dense_similarity": 0.7400162816047668,
+      "top_dense_similarity": 0.7400164604187012,
       "recall_at_5": 1.0,
       "reciprocal_rank": 0.5,
-      "latency_ms": 9.250082999642473,
+      "latency_ms": 14.66712500405265,
       "abstained": false,
       "abstention_correct": null
     },
@@ -1177,10 +1177,10 @@
         1302227975
       ],
       "top_score": 0.03252247488101534,
-      "top_dense_similarity": 0.7534947991371155,
+      "top_dense_similarity": 0.7534946203231812,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 6.928000002517365,
+      "latency_ms": 12.84325000597164,
       "abstained": false,
       "abstention_correct": null
     },
@@ -1196,10 +1196,10 @@
         3555212880
       ],
       "top_score": 0.03252247488101534,
-      "top_dense_similarity": 0.5945315361022949,
+      "top_dense_similarity": 0.5945315957069397,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 8.645207999506965,
+      "latency_ms": 12.585666998347733,
       "abstained": false,
       "abstention_correct": null
     },
@@ -1216,10 +1216,10 @@
         1083746904
       ],
       "top_score": 0.03177805800756621,
-      "top_dense_similarity": 0.6692271828651428,
+      "top_dense_similarity": 0.6692273020744324,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 7.4550000063027255,
+      "latency_ms": 12.809833002393134,
       "abstained": false,
       "abstention_correct": null
     },
@@ -1240,7 +1240,7 @@
       "top_dense_similarity": 0.5861374139785767,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 7.380332994216587,
+      "latency_ms": 15.134000001125969,
       "abstained": false,
       "abstention_correct": null
     },
@@ -1257,10 +1257,10 @@
         1153452410
       ],
       "top_score": 0.03278688524590164,
-      "top_dense_similarity": 0.739121675491333,
+      "top_dense_similarity": 0.7391214966773987,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 7.57270900066942,
+      "latency_ms": 14.745332999154925,
       "abstained": false,
       "abstention_correct": null
     },
@@ -1277,10 +1277,10 @@
         983867638
       ],
       "top_score": 0.029910714285714284,
-      "top_dense_similarity": 0.6852072477340698,
+      "top_dense_similarity": 0.6852074265480042,
       "recall_at_5": 1.0,
       "reciprocal_rank": 0.5,
-      "latency_ms": 8.211084001231939,
+      "latency_ms": 10.906292001891416,
       "abstained": false,
       "abstention_correct": null
     },
@@ -1296,10 +1296,10 @@
         980697415
       ],
       "top_score": 0.031099324975891997,
-      "top_dense_similarity": 0.5818336606025696,
+      "top_dense_similarity": 0.5818337798118591,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 8.561167000152636,
+      "latency_ms": 14.479165998636745,
       "abstained": false,
       "abstention_correct": null
     },
@@ -1317,10 +1317,10 @@
         1390890267
       ],
       "top_score": 0.03252247488101534,
-      "top_dense_similarity": 0.5426332354545593,
+      "top_dense_similarity": 0.5426331162452698,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 7.043083998723887,
+      "latency_ms": 12.59191599820042,
       "abstained": false,
       "abstention_correct": null
     },
@@ -1337,10 +1337,10 @@
         5350831633
       ],
       "top_score": 0.03278688524590164,
-      "top_dense_similarity": 0.6721227765083313,
+      "top_dense_similarity": 0.6721229553222656,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 6.651583003986161,
+      "latency_ms": 11.392207998142112,
       "abstained": false,
       "abstention_correct": null
     },
@@ -1355,10 +1355,10 @@
         1233164135
       ],
       "top_score": 0.032266458495966696,
-      "top_dense_similarity": 0.6359464526176453,
+      "top_dense_similarity": 0.6359465718269348,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 8.791167005256284,
+      "latency_ms": 11.402165997424163,
       "abstained": false,
       "abstention_correct": null
     },
@@ -1374,10 +1374,10 @@
         1040124050
       ],
       "top_score": 0.03278688524590164,
-      "top_dense_similarity": 0.8133977651596069,
+      "top_dense_similarity": 0.8133975267410278,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 7.7778329941793345,
+      "latency_ms": 11.257334001129493,
       "abstained": false,
       "abstention_correct": null
     },
@@ -1393,10 +1393,10 @@
         1263243629
       ],
       "top_score": 0.03252247488101534,
-      "top_dense_similarity": 0.809898853302002,
+      "top_dense_similarity": 0.8098987936973572,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 9.186290997604374,
+      "latency_ms": 14.353750004374888,
       "abstained": false,
       "abstention_correct": null
     },
@@ -1412,10 +1412,10 @@
         1057826277
       ],
       "top_score": 0.03278688524590164,
-      "top_dense_similarity": 0.6978074312210083,
+      "top_dense_similarity": 0.6978074908256531,
       "recall_at_5": 1.0,
       "reciprocal_rank": 1.0,
-      "latency_ms": 7.538917001511436,
+      "latency_ms": 12.369750002108049,
       "abstained": false,
       "abstention_correct": null
     },
@@ -1435,7 +1435,7 @@
       "top_dense_similarity": 0.2987344264984131,
       "recall_at_5": null,
       "reciprocal_rank": null,
-      "latency_ms": 7.605416998558212,
+      "latency_ms": 12.12541700078873,
       "abstained": true,
       "abstention_correct": true
     },
@@ -1455,7 +1455,7 @@
       "top_dense_similarity": 0.3362407088279724,
       "recall_at_5": null,
       "reciprocal_rank": null,
-      "latency_ms": 7.358916998782661,
+      "latency_ms": 9.422416995221283,
       "abstained": true,
       "abstention_correct": true
     },
@@ -1470,10 +1470,10 @@
         995776922
       ],
       "top_score": 0.028985507246376812,
-      "top_dense_similarity": 0.3204711079597473,
+      "top_dense_similarity": 0.32047098875045776,
       "recall_at_5": null,
       "reciprocal_rank": null,
-      "latency_ms": 6.282165995799005,
+      "latency_ms": 11.585457999899518,
       "abstained": true,
       "abstention_correct": true
     },
@@ -1489,10 +1489,10 @@
         1390890267
       ],
       "top_score": 0.028958333333333336,
-      "top_dense_similarity": 0.4080912470817566,
+      "top_dense_similarity": 0.40809106826782227,
       "recall_at_5": null,
       "reciprocal_rank": null,
-      "latency_ms": 8.33154100109823,
+      "latency_ms": 15.5892920010956,
       "abstained": true,
       "abstention_correct": true
     },
@@ -1508,10 +1508,10 @@
         1190755493
       ],
       "top_score": 0.027984344422700584,
-      "top_dense_similarity": 0.41388028860092163,
+      "top_dense_similarity": 0.41387999057769775,
       "recall_at_5": null,
       "reciprocal_rank": null,
-      "latency_ms": 6.949499998881947,
+      "latency_ms": 10.437666998768691,
       "abstained": true,
       "abstention_correct": true
     }
