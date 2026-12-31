@@ -1,5 +1,6 @@
 # Secrets & environment
 .env
+.DS_Store
 
 # Local databases & ML artifacts
 data/

@@ -1,7 +1,7 @@
 [project]
 name = "bugmemory"
 version = "0.1.0"
-description = "Add your description here"
+description = "Citation-verified Hybrid RAG bug investigation and local MLX LoRA triage service"
 readme = "README.md"
 authors = [
     { name = "Suryateja_orumpati", email = "orumpatisuryateja@gmail.com" }

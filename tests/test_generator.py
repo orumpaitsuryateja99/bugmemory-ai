@@ -11,17 +11,19 @@ def _evidence(
     score: float,
     mode: str = "hybrid",
     dense_similarity: float | None = 0.75,
+    issue_number: int | None = None,
 ) -> RetrievedChunk:
+    number = issue_number if issue_number is not None else issue_id
     return RetrievedChunk(
         chunk=Chunk(
             chunk_id=f"issue-{issue_id}-0",
             issue_id=issue_id,
-            issue_number=issue_id,
+            issue_number=number,
             source_type="issue",
             comment_id=None,
-            url=f"https://github.com/fastapi/sqlmodel/issues/{issue_id}",
-            title=f"Issue {issue_id}",
-            text=f"Evidence text for issue {issue_id}",
+            url=f"https://github.com/fastapi/sqlmodel/issues/{number}",
+            title=f"Issue {number}",
+            text=f"Evidence text for issue {number}",
         ),
         score=score,
         mode=mode,  # type: ignore[arg-type]
@@ -51,6 +53,35 @@ def test_validate_citations_accepts_only_retrieved_ids() -> None:
     is_valid, valid_ids, invalid_ids = validate_citations(draft_bad, evidence)
     assert is_valid is False
     assert valid_ids == [10]
+    assert invalid_ids == [999]
+
+
+def test_validate_citations_normalizes_issue_number_to_issue_id() -> None:
+    evidence = [
+        _evidence(981822256, 0.032, issue_number=52),
+        _evidence(1534043246, 0.025, issue_number=510),
+    ]
+    draft = BugReportDraft(
+        summary="s",
+        likely_root_cause="r",
+        suggested_fix="f",
+        cited_issue_ids=[52, 981822256, 510],
+    )
+    is_valid, valid_ids, invalid_ids = validate_citations(draft, evidence)
+    assert is_valid is True
+    assert valid_ids == [981822256, 1534043246]
+    assert invalid_ids == []
+
+    # Unknown issue number/ID must still be rejected.
+    draft_unknown = BugReportDraft(
+        summary="s",
+        likely_root_cause="r",
+        suggested_fix="f",
+        cited_issue_ids=[52, 999],
+    )
+    is_valid, valid_ids, invalid_ids = validate_citations(draft_unknown, evidence)
+    assert is_valid is False
+    assert valid_ids == [981822256]
     assert invalid_ids == [999]
 
 

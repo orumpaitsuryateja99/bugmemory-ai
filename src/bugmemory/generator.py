@@ -45,7 +45,7 @@ def check_abstention_gate(
     evidence: Sequence[RetrievedChunk],
     *,
     min_keyword_score: float = 0.5,
-    min_dense_similarity: float = 0.25,
+    min_dense_similarity: float = 0.45,
     min_hybrid_score: float = 0.015,
 ) -> str | None:
     """Return an abstention reason when evidence fails offline thresholds, else None."""
@@ -96,26 +96,38 @@ def validate_citations(
     draft: BugReportDraft,
     evidence: Sequence[RetrievedChunk],
 ) -> tuple[bool, list[int], list[int]]:
-    """Validate that every cited issue_id appears in the retrieved evidence.
+    """Validate that every cited issue_id (or matching issue_number) is in evidence.
+
+    Human-readable GitHub ``issue_number`` values (e.g., ``52``) are normalized
+    deterministically to their corresponding retrieved ``issue_id`` when present.
 
     Returns:
         `(is_valid, valid_unique_ids, invalid_unique_ids)`.
     """
     allowed_ids = {item.chunk.issue_id for item in evidence}
+    number_to_id: dict[int, int] = {}
+    for item in evidence:
+        number_to_id.setdefault(item.chunk.issue_number, item.chunk.issue_id)
+
     valid_ids: list[int] = []
     invalid_ids: list[int] = []
     seen_valid: set[int] = set()
     seen_invalid: set[int] = set()
 
-    for issue_id in draft.cited_issue_ids:
-        if issue_id in allowed_ids:
-            if issue_id not in seen_valid:
-                valid_ids.append(issue_id)
-                seen_valid.add(issue_id)
+    for cited in draft.cited_issue_ids:
+        if cited in allowed_ids:
+            resolved_id = cited
+        elif cited in number_to_id:
+            resolved_id = number_to_id[cited]
         else:
-            if issue_id not in seen_invalid:
-                invalid_ids.append(issue_id)
-                seen_invalid.add(issue_id)
+            if cited not in seen_invalid:
+                invalid_ids.append(cited)
+                seen_invalid.add(cited)
+            continue
+
+        if resolved_id not in seen_valid:
+            valid_ids.append(resolved_id)
+            seen_valid.add(resolved_id)
 
     is_valid = len(invalid_ids) == 0 and len(valid_ids) > 0
     return is_valid, valid_ids, invalid_ids
@@ -149,7 +161,7 @@ class BugReportGenerator:
         *,
         llm_fn: DraftGeneratorFn,
         min_keyword_score: float = 0.5,
-        min_dense_similarity: float = 0.25,
+        min_dense_similarity: float = 0.45,
         min_hybrid_score: float = 0.015,
         observability: ObservabilityClient | None = None,
     ) -> None:
